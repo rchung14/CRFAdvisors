@@ -51,6 +51,25 @@ function headTags({ path: routePath, title, description, schemas }) {
   return `    ${tags.join('\n    ')}\n  `
 }
 
+// No canonical/og:url (there's no single "real" URL for an error page — same
+// call Seo.jsx makes at runtime) and robots is noindex, matching the
+// noindex prop NotFound.jsx passes to the runtime Seo component.
+function notFoundHeadTags({ title, description }) {
+  const tags = [
+    `<meta name="robots" content="noindex, follow" />`,
+    `<meta property="og:title" content="${escapeHtml(title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(description)}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="CRF Advisors, Inc." />`,
+    `<meta property="og:locale" content="en_US" />`,
+    `<meta property="og:image" content="${SITE_URL}/og-card.png" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
+  ]
+  return `    ${tags.join('\n    ')}\n  `
+}
+
 // SITE_URL comes from src/config.js via the SSR bundle — single source of
 // truth for the canonical domain across runtime and prerender.
 const { render, ROUTES_META, SITE_URL } = await import(path.join(root, 'dist-ssr/entry-server.js'))
@@ -72,6 +91,7 @@ const PAGE_SRC = {
   '/privacy': 'src/pages/Privacy.jsx',
   '/terms': 'src/pages/Terms.jsx',
   '/accessibility': 'src/pages/Accessibility.jsx',
+  '/404': 'src/pages/NotFound.jsx',
 }
 
 function chunkFiles(key, seen = new Set()) {
@@ -104,13 +124,30 @@ if (!cssLink) throw new Error('Stylesheet link not found in dist/index.html')
 const css = fs.readFileSync(path.join(root, 'dist', cssLink[1]), 'utf-8')
 template = template.replace(cssLink[0], `<style>${css}</style>`)
 
-// Template kept as the SPA fallback for unknown URLs (see vercel.json
-// rewrites) — an empty root div avoids hydration mismatches, and there's no
-// single route to preload a hero image for.
-fs.writeFileSync(
-  path.join(root, 'dist/spa-fallback.html'),
-  template.replace('<!--HERO_IMAGE_PRELOAD-->', '')
-)
+// Real 404 page: rendered once via the client router's wildcard route (see
+// App.jsx's path="*" -> NotFound), with the full nav/footer shell and a
+// noindex meta tag baked into the static HTML. Vercel auto-serves dist/404.html
+// (real 404 status) for any request that doesn't match a route, a redirect,
+// or a rewrite — see vercel.json.
+const NOT_FOUND_META = {
+  title: 'Page Not Found | CRF Advisors',
+  description: 'The page you are looking for does not exist.',
+}
+const notFoundAppHtml = await render('/404')
+const html404 = template
+  .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(NOT_FOUND_META.title)}</title>`)
+  .replace(
+    /(<meta\s+name="description"\s+content=")[^"]*(")/,
+    `$1${escapeHtml(NOT_FOUND_META.description)}$2`
+  )
+  .replace('<!--HERO_IMAGE_PRELOAD-->', '')
+  .replace(
+    '</head>',
+    `${notFoundHeadTags(NOT_FOUND_META)}${preloadTags('/404').join('\n    ')}\n  </head>`
+  )
+  .replace('<div id="root"></div>', `<div id="root">${notFoundAppHtml}</div>`)
+fs.writeFileSync(path.join(root, 'dist/404.html'), html404)
+process.stdout.write('prerendered /404 (dist/404.html)\n')
 
 for (const meta of Object.values(ROUTES_META)) {
   const appHtml = await render(meta.path)

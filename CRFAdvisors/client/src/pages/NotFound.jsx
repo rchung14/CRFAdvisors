@@ -3,9 +3,10 @@ import Seo from '../components/Seo'
 import Button from '../components/Button'
 import '../styles/NotFound.css'
 
-// Rendered for unknown URLs. The Vercel rewrite serves spa-fallback.html with
-// a 200, so this page carries a noindex robots tag to keep Google from
-// treating stray URLs as soft 404s or duplicate pages.
+// Rendered for unknown URLs, both as the client router's wildcard route and
+// (via scripts/prerender.mjs) baked into the static dist/404.html Vercel
+// serves with a real 404 status. Still carries its own noindex robots tag so
+// client-side navigations to a bad in-app link get it too.
 export default function NotFound() {
   const { pathname } = useLocation()
 

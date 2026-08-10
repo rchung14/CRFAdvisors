@@ -22,7 +22,8 @@
     { "source": "/wp-admin/(.*)", "destination": "/api/gone" },
     { "source": "/wp-login.php", "destination": "/api/gone" },
     { "source": "/xmlrpc.php", "destination": "/api/gone" },
-    { "source": "/((?!api/).*)", "destination": "/spa-fallback.html" }
+    { "source": "/wp-json", "destination": "/api/gone" },
+    { "source": "/wp-json/(.*)", "destination": "/api/gone" }
   ],
   "headers": [
     {
@@ -39,12 +40,6 @@
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://crfadvisors.onrender.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
         }
-      ]
-    },
-    {
-      "source": "/spa-fallback.html",
-      "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex" }
       ]
     },
     {
