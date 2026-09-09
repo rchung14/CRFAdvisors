@@ -24,6 +24,6 @@ export const TEAM = [
   {
     name: 'Ryan Chung',
     title: 'Credit Analyst',
-    bio: 'Ryan Chung is a credit analyst that performs detailed credit review and stress test analysis for CRF Advisors. Ryan graduated from Boston University with a CS and economics degree. Ryan has 3 years in banking and has worked in the credit department for large financial institutions. Ryan’s experience includes credit risk assessment modeling, credit risk policy review and management of all portfolio risk management activities related to credit underwriting.',
+    bio: 'Ryan Chung is a credit analyst that performs detailed credit review and stress test analysis for CRF Advisors. Ryan graduated from Boston University with a CS degree. Ryan has 2 years in banking and has worked in the credit department for large financial institutions. Ryan’s experience includes credit risk assessment modeling, credit risk policy review and management of all portfolio risk management activities related to credit underwriting.',
   },
 ]
