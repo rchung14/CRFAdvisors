@@ -13,7 +13,7 @@ export default function Privacy() {
 
       <section className="section">
         <div className="container legal">
-          <p className="legal__updated">Last updated: June 12, 2026</p>
+          <p className="legal__updated">Last updated: December 7, 2026</p>
 
           <p>
             CRF Advisors, Inc. ("CRF Advisors," "we," "us," or "our") respects
@@ -44,17 +44,20 @@ export default function Privacy() {
 
           <h2>Service Providers</h2>
           <p>
-            We use trusted third-party service providers to operate this
-            website and deliver email, such as website hosting and email
-            delivery services. These providers process information only as
-            needed to perform services on our behalf and are not permitted to
-            use it for their own purposes.
+            We use a small number of service providers to operate this
+            website: Vercel (website hosting), Render (the server that
+            processes contact form submissions), and Resend (email delivery).
+            When you submit the contact form, your submission is emailed to our
+            team and an automated confirmation is sent to the email address
+            you provide. These providers process information only as needed to
+            perform services on our behalf and are not permitted to use it for
+            their own purposes.
           </p>
 
           <h2>Cookies and Analytics</h2>
           <p>
-            This website does not use advertising cookies or third-party
-            tracking for marketing. Basic technical information (such as
+            This website does not set cookies and does not use advertising,
+            analytics, or third-party tracking scripts. Basic technical information (such as
             browser type and pages visited) may be logged by our hosting
             provider for security and performance purposes.
           </p>

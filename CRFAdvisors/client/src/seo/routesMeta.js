@@ -1,4 +1,4 @@
-import { SITE_URL, ORG_SCHEMA, breadcrumbSchema, breadcrumbTrail, faqSchema } from '../config'
+import { SITE_URL, ORG_ID, ORG_SCHEMA, breadcrumbSchema, breadcrumbTrail, faqSchema } from '../config'
 import { SERVICES } from '../data/services'
 import { SERVICE_PAGE_META_LIST } from '../data/servicePagesMeta'
 import { TEAM } from '../data/team'
@@ -23,6 +23,7 @@ const WEBSITE_SCHEMA = {
   '@type': 'WebSite',
   name: 'CRF Advisors, Inc.',
   url: SITE_URL,
+  publisher: { '@id': ORG_ID },
   description:
     'Independent loan review, credit review, and loan portfolio review for banks, credit unions, non-profit organizations, and financial services companies.',
 }
@@ -32,7 +33,7 @@ const PERSON_SCHEMAS = TEAM.map(({ name, title, bio }) => ({
   '@type': 'Person',
   name,
   jobTitle: title,
-  worksFor: { '@type': 'Organization', name: 'CRF Advisors, Inc.' },
+  worksFor: { '@id': ORG_ID },
   description: bio,
 }))
 
@@ -45,7 +46,7 @@ const SERVICE_SCHEMAS = SERVICES.map(({ name, summary, slug }) => ({
   name,
   description: summary,
   serviceType: name,
-  provider: { '@type': 'Organization', name: 'CRF Advisors, Inc.', url: SITE_URL },
+  provider: { '@id': ORG_ID },
   areaServed: ['PA', 'NJ', 'DE', 'MD', 'NY'],
 }))
 
@@ -73,7 +74,7 @@ const SERVICE_PAGE_META = Object.fromEntries(
           name: p.h1,
           description: p.metaDescription,
           serviceType: p.eyebrow,
-          provider: { '@type': 'Organization', name: 'CRF Advisors, Inc.', url: SITE_URL },
+          provider: { '@id': ORG_ID },
           areaServed: ['PA', 'NJ', 'DE', 'MD', 'NY'],
         },
         faqSchema(p.faqs),
@@ -88,13 +89,13 @@ export const ROUTES_META = {
     path: '/',
     title: 'CRF Advisors | Independent Loan Review & Credit Risk Management',
     description:
-      'Independent loan review, credit review, and portfolio stress testing for banks, credit unions, non-profit organizations, and financial services companies in the Tri-State area.',
+      'Independent loan review, credit review, CECL, and portfolio stress testing for banks and credit unions in Pennsylvania, New Jersey, Delaware, and Maryland.',
     schemas: [ORG_SCHEMA, WEBSITE_SCHEMA],
     heroImageAvif: homeHeroAvif,
   },
   '/consulting-services': {
     path: '/consulting-services',
-    title: 'Independent Loan Review, Credit Review & Portfolio Review Services | CRF Advisors',
+    title: 'Loan Review & Credit Risk Consulting Services | CRF Advisors',
     description:
       'Independent loan review, credit due diligence, CECL implementation, portfolio stress testing, and ALLL methodology review for banks and FCUs.',
     schemas: [
@@ -106,8 +107,8 @@ export const ROUTES_META = {
   },
   '/clients': {
     path: '/clients',
-    title: 'Our Clients | Loan Review for Banks & Credit Unions | CRF Advisors',
-    description: `CRF Advisors has provided independent loan review and credit review to ${CLIENT_COUNT}+ banks, credit unions, non-profit organizations, and financial services companies. References available upon request.`,
+    title: 'Clients | Loan Review for Banks & Credit Unions | CRF Advisors',
+    description: `Independent loan review and credit review for ${CLIENT_COUNT}+ banks, credit unions, and financial services companies across the Tri-State area. References on request.`,
     schemas: [ORG_SCHEMA, breadcrumbSchema('Clients', '/clients')],
     heroImageAvif: clientsHeroAvif,
   },
@@ -115,7 +116,7 @@ export const ROUTES_META = {
     path: '/about',
     title: 'About CRF Advisors | Credit Review & Loan Portfolio Experts',
     description:
-      'Meet the CRF Advisors team. Independent loan review, credit review, and CECL expertise serving banks, credit unions, non-profit organizations, and financial services companies.',
+      'Meet the CRF Advisors team: senior credit professionals providing independent loan review, credit review, and CECL support to banks and credit unions since 2010.',
     schemas: [ORG_SCHEMA, breadcrumbSchema('About Us', '/about'), ...PERSON_SCHEMAS],
     heroImageAvif: aboutHeroAvif,
   },

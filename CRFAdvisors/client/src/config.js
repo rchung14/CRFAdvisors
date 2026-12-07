@@ -50,11 +50,19 @@ export function faqSchema(faqs) {
   }
 }
 
+// Stable identifier so Service, Person and WebSite schemas reference one
+// organization entity instead of re-declaring it.
+export const ORG_ID = `${SITE_URL}/#organization`
+
 export const ORG_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
+  '@id': ORG_ID,
   name: 'CRF Advisors, Inc.',
   url: SITE_URL,
+  logo: `${SITE_URL}/logo1.png`,
+  image: `${SITE_URL}/og-card.png`,
+  foundingDate: '2010',
   telephone: import.meta.env.VITE_CONTACT_PHONE_TEL || '+12678164272',
   email: CONTACT.email,
   address: {
@@ -66,7 +74,6 @@ export const ORG_SCHEMA = {
   areaServed: ['PA', 'NJ', 'DE', 'MD', 'NY'],
   description:
     'Independent loan review, credit review, loan portfolio review, CECL implementation, and portfolio stress testing for banks, credit unions, non-profit organizations, and financial services companies.',
-  slogan: 'Your credit risk decisions shape your future. Ours help shape them.',
   knowsAbout: [
     'Independent Loan Review',
     'Credit Review',

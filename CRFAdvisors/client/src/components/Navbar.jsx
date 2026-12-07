@@ -7,7 +7,6 @@ const NAV_LINKS = [
   { to: '/consulting-services', label: 'Consulting Services' },
   { to: '/clients', label: 'Clients' },
   { to: '/about', label: 'About Us' },
-  { to: '/contact', label: 'Contact Us' },
 ]
 
 export default function Navbar() {
@@ -33,7 +32,7 @@ export default function Navbar() {
             </NavLink>
           ))}
           <Link to="/contact" className="navbar__cta" onClick={close}>
-            Get Started
+            Contact Us
           </Link>
         </nav>
 

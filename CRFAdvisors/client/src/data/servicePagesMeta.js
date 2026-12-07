@@ -20,7 +20,7 @@ export const SERVICE_PAGE_META_LIST = [
     h1: 'Independent Loan Review for Banks and Financial Institutions',
     metaTitle: 'Independent Loan Review for Banks & Credit Unions | CRF Advisors',
     metaDescription:
-      'Objective, third-party loan review for community banks, credit unions, and savings institutions. Risk rating validation, problem credit identification, examiner readiness.',
+      'Independent third-party loan review for community banks and credit unions in PA, NJ, DE, and MD: risk rating validation, problem credit identification, exam readiness.',
     faqs: [
       { q: 'How often should we have an independent loan review?', a: 'Annual reviews are standard. Institutions with elevated risk profiles, recent examination findings, or material portfolio growth may benefit from semi-annual coverage.' },
       { q: 'What does "independent" actually require?', a: 'Independence means the reviewer has no loan approval authority, no compensation tied to lending volume, and no relationship that could compromise objectivity. Engaging an external firm automatically satisfies the independence requirement.' },
@@ -37,7 +37,7 @@ export const SERVICE_PAGE_META_LIST = [
     h1: 'Credit Due Diligence for Mergers, Acquisitions, and Portfolio Transactions',
     metaTitle: 'Credit Due Diligence for Bank M&A & Acquisitions | CRF Advisors',
     metaDescription:
-      'Independent credit due diligence for whole-bank acquisitions, branch acquisitions, and loan portfolio purchases. Risk identification, day-one credit marks, reserve adequacy.',
+      'Independent credit due diligence for bank mergers, branch acquisitions, and loan portfolio purchases: credit risk identification, day-one marks, and reserve adequacy.',
     faqs: [
       { q: 'When should credit diligence start?', a: 'As soon as a confidentiality agreement is in place and ideally before the binding purchase agreement is signed. Early engagement preserves negotiating leverage.' },
       { q: 'How does diligence differ from independent loan review?', a: 'Diligence is forward-looking and transaction-focused, producing input for negotiation and purchase accounting. Loan review is recurring and oversight-focused, supporting ongoing credit risk management.' },
@@ -52,9 +52,9 @@ export const SERVICE_PAGE_META_LIST = [
     eyebrow: 'Portfolio Stress Testing',
     breadcrumb: 'Portfolio Stress Testing',
     h1: 'Loan Portfolio Stress Testing for Regulatory Compliance and Capital Planning',
-    metaTitle: 'Loan Portfolio Stress Testing for Financial Institutions | CRF Advisors',
+    metaTitle: 'Loan Portfolio Stress Testing for Banks | CRF Advisors',
     metaDescription:
-      'Scenario-based stress testing of commercial, CRE, and consumer loan portfolios. Capital impact modeling, regulatory readiness, board reporting for community banks and credit unions.',
+      'Scenario-based stress testing of commercial, CRE, and consumer loan portfolios, with capital impact modeling and board reporting for community banks and credit unions.',
     faqs: [
       { q: 'Is stress testing required for community banks?', a: 'Mandatory only for institutions over $250 billion in assets. Strongly expected as sound practice for smaller institutions, particularly those with elevated CRE concentrations or rapid loan growth.' },
       { q: 'How often should stress tests be run?', a: 'At minimum annually. More frequently for institutions with elevated risk profiles, material portfolio changes, or recent examination findings.' },
@@ -87,7 +87,7 @@ export const SERVICE_PAGE_META_LIST = [
     h1: 'Independent CECL Methodology and ACL Review',
     metaTitle: 'CECL Methodology & ACL Review for Banks | CRF Advisors',
     metaDescription:
-      'Independent review of the Allowance for Credit Losses (ACL) calculation and CECL methodology. Pool segmentation, GL reconciliation, PD x LGD and DCF recalculation, Q-factor review.',
+      'Independent review of your ACL calculation and CECL methodology: pool segmentation, GL reconciliation, PD x LGD and DCF recalculation, and qualitative factors.',
     faqs: [
       { q: 'How is an ACL review different from CECL implementation?', a: 'Implementation builds or configures the model; an ACL review independently tests the model and calculation management already runs. Institutions typically engage implementation support once, then periodic independent reviews on an ongoing basis.' },
       { q: 'We use a vendor CECL platform. What does your review cover?', a: 'The review covers the institution’s use of the platform: pool segmentation, assumptions, inputs, reconciliation to the GL, qualitative factors, and documentation. Examiners expect institutions to defend vendor model assumptions, not simply rely on the vendor.' },
@@ -119,9 +119,9 @@ export const SERVICE_PAGE_META_LIST = [
     eyebrow: 'Training',
     breadcrumb: 'Credit Risk Training',
     h1: 'Credit Risk Management Training for Financial Institution Staff',
-    metaTitle: 'Credit Risk Management Training | ALLL, CECL & TDR | CRF Advisors',
+    metaTitle: 'Credit Risk Training: ALLL, CECL & TDR | CRF Advisors',
     metaDescription:
-      'CRF Advisors provides credit risk management training for banks and financial institutions covering ALLL methodology, CECL preparation, TDR identification, impaired loan valuation, and credit analysis.',
+      'Credit risk management training for bank and credit union staff covering ALLL methodology, CECL, TDR identification, impaired loan valuation, and credit analysis.',
     faqs: [
       { q: 'What topics does CRF Advisors training cover?', a: 'Core modules cover ALLL methodology (ASC 450 general reserves, ASC 310-10 loan impairment, ASC 310-20 loan fees and costs, ASC 310-30 credit-impaired loans), impaired loan valuation, CECL preparation and modeling, identification and impairment valuation of Troubled Debt Restructured (TDR) loans, and credit analysis and monitoring including DSCR and LTV calculation.' },
       { q: 'Who is this training designed for?', a: 'Credit department staff, loan officers, loan review personnel, finance and accounting teams, and audit committee or board members at banks, credit unions, and financial services companies. Content is calibrated to the audience — technical modeling for analysts, oversight frameworks for boards.' },

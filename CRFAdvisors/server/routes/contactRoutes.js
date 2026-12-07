@@ -38,6 +38,7 @@ function validate(body) {
   if (phone !== undefined && phone !== '' && (typeof phone !== 'string' || phone.length > 30)) return 'phone';
   if (service !== undefined && service !== '' && !SERVICE_OPTIONS.includes(service)) return 'service';
   if (typeof message !== 'string' || !message.trim() || message.length > 5000) return 'message';
+  if (body.website !== undefined && typeof body.website !== 'string') return 'invalid';
   return null;
 }
 
@@ -57,6 +58,27 @@ function isRateLimited(ip) {
   submissions.set(ip, recent);
   return false;
 }
+
+// The auto-confirmation goes to an address the visitor typed in, so it could
+// be abused to make our domain send mail to third parties. Cap it globally,
+// and only echo the visitor's name back when it looks like a plain name (no
+// URLs or markup an attacker could smuggle into a message from our domain).
+const CONFIRM_LIMIT_PER_HOUR = 30;
+let confirmWindowStart = Date.now();
+let confirmCount = 0;
+
+function canSendConfirmation() {
+  const now = Date.now();
+  if (now - confirmWindowStart > 60 * 60 * 1000) {
+    confirmWindowStart = now;
+    confirmCount = 0;
+  }
+  if (confirmCount >= CONFIRM_LIMIT_PER_HOUR) return false;
+  confirmCount += 1;
+  return true;
+}
+
+const PLAIN_NAME_RE = /^[\p{L}][\p{L} .'-]{0,59}$/u;
 
 // Periodically drop stale entries so the map doesn't grow unbounded.
 setInterval(() => {
@@ -114,36 +136,38 @@ router.post('/api/contact', async (req, res) => {
 
     // Best-effort confirmation to the submitter. Fire-and-forget: a failure
     // here must not mask the successfully delivered inquiry above.
-    resend.emails
-      .send({
-        from: process.env.EMAIL_USER,
-        to: email,
-        replyTo: CONTACT_RECIPIENTS,
-        subject: "We've received your message - CRF Advisors",
-        text: [
-          `Dear ${name},`,
-          '',
-          `Thank you for contacting CRF Advisorsm Inc. This email confirms that we have received your message${service ? ` regarding ${service}` : ''}.`,
-          '',
-          'A senior member of our team is currently reviewing your inquiry and will reach out to you shortly - typically within one business day - to learn more about your institution, your objectives, and how we can best be of assistance.',
-          '',
-          'If your matter is time-sensitive, you are welcome to reach us directly at (267) 816-4272 during normal business hours.',
-          '',
-          'We appreciate your interest in CRF Advisors and look forward to speaking with you.',
-          '',
-          'Sincerely,',
-          '',
-          'The CRF Advisors Team',
-          'CRF Advisors, Inc.',
-          'Fort Washington, PA',
-          '(267) 816-4272',
-          'https://crfadvisors.com',
-          '',
-          '—',
-          'This is an automated confirmation. If you reply to this email, your message will be delivered to our team.',
-        ].join('\n'),
-      })
-      .catch(() => {});
+    if (canSendConfirmation()) {
+      resend.emails
+        .send({
+          from: process.env.EMAIL_USER,
+          to: email,
+          replyTo: CONTACT_RECIPIENTS,
+          subject: "We've received your message - CRF Advisors",
+          text: [
+            PLAIN_NAME_RE.test(name.trim()) ? `Dear ${name.trim()},` : 'Hello,',
+            '',
+            `Thank you for contacting CRF Advisors, Inc. This email confirms that we have received your message${service ? ` regarding ${service}` : ''}.`,
+            '',
+            'A senior member of our team is currently reviewing your inquiry and will reach out to you shortly - typically within one business day - to learn more about your institution, your objectives, and how we can best be of assistance.',
+            '',
+            'If your matter is time-sensitive, you are welcome to reach us directly at (267) 816-4272 during normal business hours.',
+            '',
+            'We appreciate your interest in CRF Advisors and look forward to speaking with you.',
+            '',
+            'Sincerely,',
+            '',
+            'The CRF Advisors Team',
+            'CRF Advisors, Inc.',
+            'Fort Washington, PA',
+            '(267) 816-4272',
+            'https://crfadvisors.com',
+            '',
+            '—',
+            'This is an automated confirmation. If you reply to this email, your message will be delivered to our team.',
+          ].join('\n'),
+        })
+        .catch(() => {});
+    }
 
     return res.status(200).json({ success: true, message: 'Message received.' });
   } catch {
