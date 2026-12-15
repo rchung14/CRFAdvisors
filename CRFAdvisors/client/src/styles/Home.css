@@ -111,33 +111,76 @@
   color: rgba(255, 255, 255, 0.7);
 }
 
-/* ---------- Leadership quote (below hero) ---------- */
-.home-quote {
+/* ---------- Leadership feature (below hero) ---------- */
+.leader {
   background-color: var(--off-white);
-  padding: var(--sp-8) 0;
-  border-bottom: 1px solid rgba(26, 68, 128, 0.08);
+  padding: var(--sp-12) 0;
 }
 
-.home-quote__inner {
-  max-width: 880px;
+.leader__card {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--sp-6);
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  background-color: var(--white);
+  border-top: 3px solid var(--blue-mid);
+  border-radius: 6px;
+  box-shadow: 0 12px 32px rgba(17, 48, 94, 0.08);
+  padding: var(--sp-6);
+}
+
+.leader__person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
+  gap: var(--sp-2);
+  padding-right: var(--sp-6);
+  border-right: 1px solid rgba(26, 68, 128, 0.12);
 }
 
-.home-quote__text {
+.leader__photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 4px var(--white), 0 0 0 5px rgba(26, 68, 128, 0.2);
+}
+
+.leader__person figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.leader__name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy-dark);
+}
+
+.leader__role {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue-mid);
+}
+
+.leader__creds {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--gray-mid);
+}
+
+.leader__quote {
+  position: relative;
+  margin: var(--sp-1) 0 var(--sp-3);
   font-family: var(--font-display);
   font-size: 22px;
   line-height: 1.6;
   color: var(--navy-dark);
-  text-wrap: balance;
-}
-
-.home-quote__attribution {
-  margin-top: var(--sp-2);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--blue-mid);
 }
 
 @media (max-width: 1024px) {
@@ -166,6 +209,23 @@
 
   .hero__copy {
     max-width: 640px;
+  }
+
+  .leader {
+    padding: var(--sp-8) 0;
+  }
+
+  .leader__card {
+    grid-template-columns: 1fr;
+    gap: var(--sp-4);
+    padding: var(--sp-4);
+  }
+
+  .leader__person {
+    padding-right: 0;
+    padding-bottom: var(--sp-4);
+    border-right: none;
+    border-bottom: 1px solid rgba(26, 68, 128, 0.12);
   }
 }
 
@@ -386,7 +446,7 @@
     font-size: 32px;
   }
 
-  .home-quote__text {
+  .leader__quote {
     font-size: 18px;
   }
 
