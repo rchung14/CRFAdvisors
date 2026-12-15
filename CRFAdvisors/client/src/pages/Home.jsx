@@ -5,7 +5,8 @@ import Button from '../components/Button'
 import CTABanner from '../components/CTABanner'
 import { SERVICES, APPROACH, PROCESS_STEPS } from '../data/services'
 import { CLIENT_GROUPS, CLIENT_COUNT } from '../data/clients'
-import heroPhoto from '../assets/financial-district-skyline-hero.avif'
+import heroPhoto from '../assets/page-about.webp'
+import heroPhotoAvif from '../assets/page-about.avif'
 import '../styles/Home.css'
 
 export default function Home() {
@@ -15,56 +16,71 @@ export default function Home() {
     <main className="page">
       <Seo {...ROUTES_META['/']} />
 
-      {/* Hero: dark photo + navy overlay + centered quote card */}
+      {/* Hero: navy copy panel (angled edge) over a full-color photo */}
       <section className="hero">
-        <img
-          className="hero__photo"
-          src={heroPhoto}
-          width="2230"
-          height="833"
-          fetchPriority="high"
-          alt="Dark city skyline of a financial district, representing CRF Advisors' institutional credit risk management clients"
-        />
-        <div className="hero__overlay" aria-hidden="true" />
+        <picture className="hero__media">
+          <source srcSet={heroPhotoAvif} type="image/avif" />
+          <img
+            className="hero__photo"
+            src={heroPhoto}
+            width="1600"
+            height="1061"
+            fetchPriority="high"
+            alt="Credit professionals meeting around a boardroom table"
+          />
+        </picture>
+        <div className="hero__panel" aria-hidden="true" />
         <div className="hero__content container">
-          <h1 className="hero__title">
-            Independent Loan Review and Credit Risk Management for Financial Institutions
-          </h1>
-          <figure className="hero__quote-card">
-            <blockquote className="hero__quote">
-              &ldquo;Based on our experience servicing financial institutions in the
-              Tri-State area... the credit risk management function is more than just
-              an assertion that a loan is properly classified, but also to evaluate
-              for any potential impairment as well as determine the impact on the
-              Allowance for Credit Losses.&rdquo;
-            </blockquote>
-            <figcaption className="hero__attribution">
-              Ted Ahn, Team Leader, CRF Advisors
-            </figcaption>
-          </figure>
-          <div className="hero__stats">
-            <div className="hero__stat">
-              <span className="hero__stat-value">{CLIENT_COUNT}+</span>
-              <span className="hero__stat-label">Clients</span>
+          <div className="hero__copy">
+            <p className="eyebrow eyebrow--light">Independent Credit Risk Advisors</p>
+            <h1 className="hero__title">
+              Loan Review Your Board and Examiners Can Rely On
+            </h1>
+            <p className="hero__sub">
+              Independent loan review, CECL, and credit risk management for banks,
+              credit unions, and financial institutions across the Tri-State area
+              and beyond.
+            </p>
+            <div className="hero__ctas">
+              <Button to="/consulting-services" variant="white">
+                Our Services
+              </Button>
+              <Button to="/contact" variant="ghost-light">
+                Schedule a Consultation
+              </Button>
             </div>
-            <div className="hero__stat">
-              <span className="hero__stat-value">{SERVICES.length}</span>
-              <span className="hero__stat-label">Service Lines</span>
-            </div>
-            <div className="hero__stat">
-              <span className="hero__stat-value">Tri-State</span>
-              <span className="hero__stat-label">&amp; Beyond</span>
-            </div>
-          </div>
-          <div className="hero__ctas">
-            <Button to="/consulting-services" variant="white">
-              Our Services
-            </Button>
-            <Button to="/clients" variant="ghost-light">
-              View Clients
-            </Button>
+            <dl className="hero__stats">
+              <div className="hero__stat">
+                <dt className="hero__stat-label">Institutions served</dt>
+                <dd className="hero__stat-value">{CLIENT_COUNT}+</dd>
+              </div>
+              <div className="hero__stat">
+                <dt className="hero__stat-label">Portfolios reviewed</dt>
+                <dd className="hero__stat-value">$40M&ndash;$5B</dd>
+              </div>
+              <div className="hero__stat">
+                <dt className="hero__stat-label">Years in banking</dt>
+                <dd className="hero__stat-value">25+</dd>
+              </div>
+            </dl>
           </div>
         </div>
+      </section>
+
+      {/* Leadership quote, moved out of the hero */}
+      <section className="home-quote">
+        <figure className="container home-quote__inner">
+          <blockquote className="home-quote__text">
+            &ldquo;Based on our experience servicing financial institutions in the
+            Tri-State area... the credit risk management function is more than just
+            an assertion that a loan is properly classified, but also to evaluate
+            for any potential impairment as well as determine the impact on the
+            Allowance for Credit Losses.&rdquo;
+          </blockquote>
+          <figcaption className="home-quote__attribution">
+            Ted Ahn, Team Leader, CRF Advisors
+          </figcaption>
+        </figure>
       </section>
 
       {/* Services overview */}

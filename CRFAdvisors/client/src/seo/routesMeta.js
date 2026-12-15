@@ -3,7 +3,6 @@ import { SERVICES } from '../data/services'
 import { SERVICE_PAGE_META_LIST } from '../data/servicePagesMeta'
 import { TEAM } from '../data/team'
 import { CLIENT_COUNT } from '../data/clients'
-import homeHeroAvif from '../assets/financial-district-skyline-hero.avif'
 import aboutHeroAvif from '../assets/page-about.avif'
 import clientsHeroAvif from '../assets/page-clients.avif'
 import contactHeroAvif from '../assets/page-contact.avif'
@@ -91,7 +90,7 @@ export const ROUTES_META = {
     description:
       'Independent loan review, credit review, CECL, and portfolio stress testing for banks and credit unions in Pennsylvania, New Jersey, Delaware, and Maryland.',
     schemas: [ORG_SCHEMA, WEBSITE_SCHEMA],
-    heroImageAvif: homeHeroAvif,
+    heroImageAvif: aboutHeroAvif,
   },
   '/consulting-services': {
     path: '/consulting-services',
