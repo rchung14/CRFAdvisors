@@ -7,7 +7,6 @@ import { SERVICES, APPROACH, PROCESS_STEPS } from '../data/services'
 import { CLIENT_GROUPS, CLIENT_COUNT } from '../data/clients'
 import heroPhoto from '../assets/page-about.webp'
 import heroPhotoAvif from '../assets/page-about.avif'
-import tedPhoto from '../assets/ted.webp'
 import '../styles/Home.css'
 
 export default function Home() {
@@ -72,38 +71,26 @@ export default function Home() {
       <section className="leader">
         <div className="container">
           <figure className="leader__card">
-            <div className="leader__person">
-              <img
-                className="leader__photo"
-                src={tedPhoto}
-                width="250"
-                height="250"
-                loading="lazy"
-                alt="Ted Ahn"
-              />
-              <figcaption>
-                <span className="leader__name">Ted Ahn</span>
-                <span className="leader__role">Team Leader &amp; Director, Credit Risk</span>
-                <span className="leader__creds">
-                  25+ years in banking &middot; 9 years as external and internal auditor
-                </span>
-              </figcaption>
-            </div>
-            <div>
-              <p className="eyebrow">A Word From Our Team Leader</p>
-              <blockquote className="leader__quote">
-                <p>
-                  &ldquo;Based on our experience servicing financial institutions in the
-                  Tri-State area... the credit risk management function is more than
-                  just an assertion that a loan is properly classified, but also to
-                  evaluate for any potential impairment as well as determine the
-                  impact on the Allowance for Credit Losses.&rdquo;
-                </p>
-              </blockquote>
-              <Link className="text-link" to="/about">
-                Meet the team &rarr;
-              </Link>
-            </div>
+            <p className="eyebrow">A Word From Our Team Leader</p>
+            <blockquote className="leader__quote">
+              <p>
+                &ldquo;Based on our experience servicing financial institutions in the
+                Tri-State area... the credit risk management function is more than
+                just an assertion that a loan is properly classified, but also to
+                evaluate for any potential impairment as well as determine the
+                impact on the Allowance for Credit Losses.&rdquo;
+              </p>
+            </blockquote>
+            <figcaption className="leader__byline">
+              <span className="leader__name">Ted Ahn</span>
+              <span className="leader__role">Team Leader &amp; Director, Credit Risk</span>
+              <span className="leader__creds">
+                25+ years in banking &middot; 9 years as external and internal auditor
+              </span>
+            </figcaption>
+            <Link className="text-link" to="/about">
+              Meet the team &rarr;
+            </Link>
           </figure>
         </div>
       </section>
