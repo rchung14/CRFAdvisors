@@ -111,60 +111,6 @@
   color: rgba(255, 255, 255, 0.7);
 }
 
-/* ---------- Leadership feature (below hero) ---------- */
-.leader {
-  background-color: var(--off-white);
-  padding: var(--sp-12) 0;
-}
-
-.leader__card {
-  max-width: 880px;
-  margin: 0 auto;
-  background-color: var(--white);
-  border-top: 3px solid var(--blue-mid);
-  border-radius: 6px;
-  box-shadow: 0 12px 32px rgba(17, 48, 94, 0.08);
-  padding: var(--sp-6) var(--sp-8);
-}
-
-.leader__byline {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-top: var(--sp-3);
-  margin-bottom: var(--sp-3);
-  border-top: 1px solid rgba(26, 68, 128, 0.12);
-}
-
-.leader__name {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--navy-dark);
-}
-
-.leader__role {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--blue-mid);
-}
-
-.leader__creds {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--gray-mid);
-}
-
-.leader__quote {
-  position: relative;
-  margin: var(--sp-1) 0 var(--sp-4);
-  font-family: var(--font-display);
-  font-size: 22px;
-  line-height: 1.6;
-  color: var(--navy-dark);
-  text-wrap: pretty;
-}
-
 @media (max-width: 1024px) {
   .hero {
     flex-direction: column;
@@ -191,14 +137,6 @@
 
   .hero__copy {
     max-width: 640px;
-  }
-
-  .leader {
-    padding: var(--sp-8) 0;
-  }
-
-  .leader__card {
-    padding: var(--sp-4);
   }
 }
 
@@ -263,11 +201,22 @@
   color: var(--white);
 }
 
+.approach__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: var(--sp-8);
+  align-items: center;
+}
+
 .approach__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--sp-6);
-  margin-top: var(--sp-6);
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+}
+
+.approach__item {
+  padding-left: var(--sp-2);
+  border-left: 2px solid rgba(255, 255, 255, 0.35);
 }
 
 .approach__item h3 {
@@ -291,6 +240,51 @@
 
 .approach__link:hover {
   text-decoration: underline;
+}
+
+/* Ted's quote card, beside the approach points */
+.leader__card {
+  background-color: var(--white);
+  border-top: 3px solid var(--blue-light);
+  border-radius: 6px;
+  box-shadow: 0 16px 40px rgba(8, 24, 52, 0.25);
+  padding: var(--sp-4);
+}
+
+.leader__quote {
+  margin: var(--sp-1) 0 var(--sp-3);
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--navy-dark);
+  text-wrap: pretty;
+}
+
+.leader__byline {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: var(--sp-2);
+  margin-bottom: var(--sp-2);
+  border-top: 1px solid rgba(26, 68, 128, 0.12);
+}
+
+.leader__name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy-dark);
+}
+
+.leader__role {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue-mid);
+}
+
+.leader__creds {
+  font-size: 13px;
+  color: var(--gray-mid);
 }
 
 /* ---------- Process timeline ---------- */
@@ -396,9 +390,13 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .approach__grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--sp-4);
+  .approach__layout {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+  }
+
+  .leader__card {
+    max-width: 560px;
   }
 
   .process {
@@ -419,9 +417,6 @@
     font-size: 32px;
   }
 
-  .leader__quote {
-    font-size: 18px;
-  }
 
   .services-grid,
   .approach__grid,

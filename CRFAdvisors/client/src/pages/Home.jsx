@@ -67,34 +67,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Leadership feature: Ted's perspective, free-standing after the hero */}
-      <section className="leader">
-        <div className="container">
-          <figure className="leader__card">
-            <p className="eyebrow">A Word From Our Team Leader</p>
-            <blockquote className="leader__quote">
-              <p>
-                &ldquo;Based on our experience servicing financial institutions in the
-                Tri-State area... the credit risk management function is more than
-                just an assertion that a loan is properly classified, but also to
-                evaluate for any potential impairment as well as determine the
-                impact on the Allowance for Credit Losses.&rdquo;
-              </p>
-            </blockquote>
-            <figcaption className="leader__byline">
-              <span className="leader__name">Ted Ahn</span>
-              <span className="leader__role">Team Leader &amp; Director, Credit Risk</span>
-              <span className="leader__creds">
-                25+ years in banking &middot; 9 years as external and internal auditor
-              </span>
-            </figcaption>
-            <Link className="text-link" to="/about">
-              Meet the team &rarr;
-            </Link>
-          </figure>
-        </div>
-      </section>
-
       {/* Services overview */}
       <section className="section">
         <div className="container">
@@ -127,24 +99,47 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Approach: 3-col on blue gradient */}
+      {/* Approach: points on the left, Ted's quote card on the right */}
       <section className="approach">
-        <div className="container">
-          <p className="eyebrow eyebrow--light">Our Approach</p>
-          <h2 className="approach__heading">
-            Objective Insight, Consistent Methodology
-          </h2>
-          <div className="approach__grid">
-            {APPROACH.map(({ title, body }) => (
-              <div key={title} className="approach__item">
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </div>
-            ))}
+        <div className="container approach__layout">
+          <div className="approach__main">
+            <p className="eyebrow eyebrow--light">Our Approach</p>
+            <h2 className="approach__heading">
+              Objective Insight, Consistent Methodology
+            </h2>
+            <div className="approach__grid">
+              {APPROACH.map(({ title, body }) => (
+                <div key={title} className="approach__item">
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </div>
+              ))}
+            </div>
+            <Link className="approach__link" to="/consulting-services">
+              Learn more about our approach &rarr;
+            </Link>
           </div>
-          <Link className="approach__link" to="/consulting-services">
-            Learn more about our approach &rarr;
-          </Link>
+
+          <figure className="leader__card">
+            <p className="eyebrow">A Word From Our Team Leader</p>
+            <blockquote className="leader__quote">
+              <p>
+                &ldquo;Based on our experience servicing financial institutions in the
+                Tri-State area... the credit risk management function is more than
+                just an assertion that a loan is properly classified, but also to
+                evaluate for any potential impairment as well as determine the
+                impact on the Allowance for Credit Losses.&rdquo;
+              </p>
+            </blockquote>
+            <figcaption className="leader__byline">
+              <span className="leader__name">Ted Ahn</span>
+              <span className="leader__role">Team Leader &amp; Director, Credit Risk</span>
+              <span className="leader__creds">25+ years in banking</span>
+            </figcaption>
+            <Link className="text-link" to="/about">
+              Meet the team &rarr;
+            </Link>
+          </figure>
         </div>
       </section>
 
