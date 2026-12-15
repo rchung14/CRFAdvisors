@@ -1,6 +1,6 @@
-import { FileSearch, Search, Activity, Calculator, ClipboardCheck, Layers, GraduationCap } from 'lucide-react'
+import { FileSearch, Search, Activity, ClipboardCheck, Layers, GraduationCap } from 'lucide-react'
 
-// The seven core services. `summary` feeds the homepage cards; the long-form
+// The six core services. `summary` feeds the homepage cards; the long-form
 // fields feed the /consulting-services detail sections (SEO H2s from site.md).
 export const SERVICES = [
   {
@@ -61,25 +61,6 @@ export const SERVICES = [
     ],
   },
   {
-    id: 'alll',
-    slug: 'alll',
-    name: 'ALLL Methodology & Review',
-    icon: Calculator,
-    summary:
-      'Review and implementation of ALLL methodology in compliance with the FFIEC Interagency Policy Statement and GAAP.',
-    h2: 'ALLL Methodology Review and FFIEC Compliance',
-    paragraphs: [
-      'CRF Advisors reviews and implements Allowance for Loan and Lease Losses (ALLL) methodology to ensure compliance with the FFIEC Interagency Policy Statement and GAAP. We assess directional consistency, qualitative factor support, and documentation quality across the allowance process.',
-      'Engagements also cover impaired loan valuation, troubled debt restructuring (TDR) accounting, and other real estate owned (OREO) review. These are the areas examiners scrutinize most closely.',
-    ],
-    bullets: [
-      'FFIEC Interagency Policy Statement compliance',
-      'Impaired loan valuation and TDR accounting',
-      'OREO valuation and accounting review',
-      'Qualitative factor and documentation support',
-    ],
-  },
-  {
     id: 'cecl-acl-review',
     slug: 'cecl-acl-review',
     name: 'CECL Methodology & ACL Review',
@@ -123,14 +104,13 @@ export const SERVICES = [
     name: 'Training',
     icon: GraduationCap,
     summary:
-      'Credit risk management training for bank staff covering ALLL methodology, CECL preparation, TDR identification, impaired loan valuation, and credit analysis.',
+      'Credit risk management training for bank staff covering CECL preparation, ACL methodology, TDR identification, impaired loan valuation, and credit analysis.',
     h2: 'Credit Risk Management Training for Financial Institution Staff',
     paragraphs: [
-      'CRF Advisors trains credit department, loan review, and finance staff on the frameworks examiners and auditors expect institutions to master: ALLL methodology under ASC 450 and ASC 310, CECL preparation and modeling, identification and impairment valuation of Troubled Debt Restructured (TDR) loans, and day-to-day credit analysis and monitoring.',
+      'CRF Advisors trains credit department, loan review, and finance staff on the frameworks examiners and auditors expect institutions to master: CECL preparation and modeling under ASC 326, identification and impairment valuation of Troubled Debt Restructured (TDR) loans, and day-to-day credit analysis and monitoring.',
       'Sessions are built around your institution’s own policies, portfolio, and loss history, so staff leave with procedures they can apply immediately rather than generic coursework.',
     ],
     bullets: [
-      'ALLL methodology: ASC 450, ASC 310-10, ASC 310-20, ASC 310-30',
       'CECL preparation, data requirements, and modeling',
       'TDR identification and impaired loan valuation',
       'Credit analysis: DSCR, LTV, and financial statement analysis',

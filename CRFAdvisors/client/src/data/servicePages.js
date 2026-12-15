@@ -1,19 +1,19 @@
 import { SERVICE_PAGE_META_BY_SLUG } from './servicePagesMeta'
-import { FileSearch, Search, Activity, Calculator, ClipboardCheck, Layers, GraduationCap } from 'lucide-react'
+import { FileSearch, Search, Activity, ClipboardCheck, Layers, GraduationCap } from 'lucide-react'
 import bannerLoanReview from '../assets/svc-loan-review.webp'
 import bannerLoanReviewAvif from '../assets/svc-loan-review.avif'
 import bannerDueDiligence from '../assets/svc-due-diligence.webp'
 import bannerDueDiligenceAvif from '../assets/svc-due-diligence.avif'
 import bannerStressTesting from '../assets/svc-stress-testing.webp'
 import bannerStressTestingAvif from '../assets/svc-stress-testing.avif'
-import bannerAlll from '../assets/svc-alll.webp'
-import bannerAlllAvif from '../assets/svc-alll.avif'
+import bannerAclReview from '../assets/svc-acl-review.webp'
+import bannerAclReviewAvif from '../assets/svc-acl-review.avif'
 import bannerCecl from '../assets/svc-cecl.webp'
 import bannerCeclAvif from '../assets/svc-cecl.avif'
 import bannerTraining from '../assets/svc-training.webp'
 import bannerTrainingAvif from '../assets/svc-training.avif'
 
-// Long-form content for the six standalone service pages
+// Long-form content for the standalone service pages
 // (/consulting-services/:slug).
 // Rendered by ServicePage.jsx; metadata + JSON-LD derived in routesMeta.js.
 //
@@ -44,7 +44,7 @@ const SERVICE_PAGE_CONTENT = [
           'For most community banks, building and staffing a fully independent internal loan review function is impractical. Engaging an external loan review firm satisfies the independence requirement, brings cross-institutional perspective, and concentrates senior credit expertise on the engagement without the overhead of full-time staff.',
         ],
         items: [
-          'The ACL/ALLL calculation',
+          'The Allowance for Credit Losses (ACL) calculation',
           'Risk reporting to the board’s audit and risk committees',
           'Management’s response to regulatory examinations',
           'Strategic decisions about portfolio concentrations and underwriting standards',
@@ -108,7 +108,7 @@ const SERVICE_PAGE_CONTENT = [
     ],
     related: [
       'Loan review findings often inform ',
-      { to: '/consulting-services/alll', label: 'ALLL methodology and ACL calculation' },
+      { to: '/consulting-services/cecl-acl-review', label: 'the ACL calculation' },
       ', ',
       { to: '/consulting-services/cecl', label: 'CECL model assumptions' },
       ', and ',
@@ -155,7 +155,7 @@ const SERVICE_PAGE_CONTENT = [
           { term: 'Risk-Weighted Sample Selection', desc: 'Sample emphasizes classified credits, large credits, concentrations, and recently originated loans. Confidentiality protocols are established with the target’s deal team.' },
           { term: 'Credit File Examination', desc: 'Full review of underwriting, documentation, collateral valuation, performance history, and risk ratings.' },
           { term: 'Concentration Analysis', desc: 'Industry, geographic, CRE property type, and single-borrower exposure analyzed against the acquirer’s risk appetite.' },
-          { term: 'Reserve Adequacy Assessment', desc: 'Evaluation of the target’s ACL/ALLL against portfolio risk profile, with comparison to peer institutions.' },
+          { term: 'Reserve Adequacy Assessment', desc: 'Evaluation of the target’s ACL against portfolio risk profile, with comparison to peer institutions.' },
           { term: 'Day-One Credit Mark Estimation', desc: 'Preliminary credit marks estimated for purchase accounting purposes, supporting both negotiation and post-closing accounting.' },
           { term: 'Findings Reporting', desc: 'Confidential report to the acquirer’s leadership, counsel, and (when appropriate) the board.' },
         ],
@@ -193,7 +193,7 @@ const SERVICE_PAGE_CONTENT = [
       'Diligence findings often inform post-closing ',
       { to: '/consulting-services/loan-review', label: 'loan review' },
       ', ',
-      { to: '/consulting-services/alll', label: 'ALLL/ACL methodology integration' },
+      { to: '/consulting-services/cecl-acl-review', label: 'ACL methodology integration' },
       ', and ',
       { to: '/consulting-services/cecl', label: 'CECL day-one and ongoing modeling' },
       '.',
@@ -271,89 +271,9 @@ const SERVICE_PAGE_CONTENT = [
       'Stress testing findings often inform ',
       { to: '/consulting-services/cecl', label: 'CECL modeling' },
       ' and ',
-      { to: '/consulting-services/alll', label: 'ALLL/ACL methodology' },
+      { to: '/consulting-services/cecl-acl-review', label: 'ACL methodology review' },
       '. Acquisition contexts call for our ',
       { to: '/consulting-services/due-diligence', label: 'credit due diligence services' },
-      '.',
-    ],
-  },
-
-  {
-    slug: 'alll',
-    id: 'alll',
-    icon: Calculator,
-    banner: bannerAlll,
-    bannerAvif: bannerAlllAvif,
-    bannerAlt: 'Calculator and accounting documents, representing ALLL/ACL allowance methodology and reserve calculation',
-    intro: [
-      'The Allowance for Loan and Lease Losses (ALLL) methodology, and its successor under CECL, the Allowance for Credit Losses (ACL), is the formal framework by which a financial institution estimates and reserves for expected credit losses in its loan portfolio. CRF Advisors provides independent review, validation, and implementation support for ALLL and ACL methodologies, ensuring compliance with the FFIEC Interagency Policy Statement on the Allowance for Credit Losses and applicable GAAP.',
-    ],
-    sections: [
-      {
-        heading: 'Why ALLL/ACL Methodology Matters',
-        paragraphs: [
-          'The ALLL/ACL is one of the largest estimates in a bank’s financial statements and a focus area for both external auditors and federal examiners. Inadequate or poorly documented methodology results in material weaknesses, restated financials, and examiner criticism, all of which carry real cost.',
-          'The transition from incurred-loss ALLL (ASC 450) to expected-loss CECL (ASC 326) has elevated the technical complexity substantially. Even institutions years into CECL adoption continue to refine methodology, documentation, and qualitative factor frameworks as expectations evolve.',
-        ],
-      },
-      {
-        heading: 'Our ALLL/ACL Services',
-        items: [
-          'ALLL/ACL methodology validation and independent review',
-          'Qualitative factor framework development and refinement',
-          'Individually evaluated credit valuation',
-          'Identification and impairment valuation of Troubled Debt Restructured (TDR) loans, including post-CECL TDR elimination considerations',
-          'OREO (Other Real Estate Owned) valuation and accounting',
-          'Documentation review for examiner readiness',
-          'External auditor coordination and support',
-          'Transition support for institutions adopting or refining CECL',
-        ],
-      },
-      {
-        heading: 'Methodology',
-        paragraphs: ['Each ALLL/ACL engagement is scoped to the institution but typically includes:'],
-        ordered: true,
-        items: [
-          { term: 'Segmentation Review', desc: 'Validation that portfolio segmentation captures meaningfully distinct risk profiles and supports the chosen methodology.' },
-          { term: 'Loss Rate Validation', desc: 'Independent calculation and benchmarking of historical loss rates against the institution’s experience and peer data.' },
-          { term: 'Qualitative Factor Assessment', desc: 'Evaluation of the Q-factor framework for directional consistency, supportability, and avoidance of double-counting with the quantitative model.' },
-          { term: 'Individual Credit Evaluation', desc: 'Review of individually evaluated impaired loans for valuation accuracy, including collateral analysis and discounted cash flow.' },
-          { term: 'Documentation Review', desc: 'Memo and supporting workpaper review for examiner and audit readiness.' },
-        ],
-      },
-      {
-        heading: 'Common Issues We Address',
-        items: [
-          'Inconsistent or unsupported qualitative factor adjustments',
-          'Inadequate or overly granular portfolio segmentation',
-          'Mismatched loss rate periods and current economic conditions',
-          'Insufficient documentation of judgment-based adjustments',
-          'Impaired loan valuation that doesn’t reflect current collateral conditions',
-          'TDR designation errors and disclosure gaps',
-          'OREO carrying values exceeding fair value less cost to sell',
-          'Reserve adequacy that doesn’t reflect known portfolio risk',
-        ],
-      },
-    ],
-    approach: [
-      { term: 'Documentation built for examination', desc: 'Organized for examiner and auditor reliance.' },
-      { term: 'Qualitative factor frameworks that pass scrutiny', desc: 'Supportable, well documented, and free of double-counting.' },
-      { term: 'Practical methodology calibrated to institution size', desc: 'And portfolio complexity.' },
-      { term: 'Direct coordination', desc: 'With audit and examination teams.' },
-    ],
-    related: [
-      'ALLL/ACL methodology integrates closely with ',
-      { to: '/consulting-services/cecl', label: 'CECL implementation and modeling' },
-      ', ',
-      { to: '/consulting-services/cecl-acl-review', label: 'independent ACL review' },
-      ', ',
-      { to: '/consulting-services/loan-review', label: 'independent loan review' },
-      ', and ',
-      { to: '/consulting-services/stress-testing', label: 'portfolio stress testing' },
-      '. Pre-closing M&A engagements involve coordinated ',
-      { to: '/consulting-services/due-diligence', label: 'credit due diligence' },
-      '. Training available for this topic: ',
-      { to: '/consulting-services/training', label: 'ALLL and credit risk training' },
       '.',
     ],
   },
@@ -362,8 +282,8 @@ const SERVICE_PAGE_CONTENT = [
     slug: 'cecl-acl-review',
     id: 'cecl-acl-review',
     icon: ClipboardCheck,
-    banner: bannerAlll,
-    bannerAvif: bannerAlllAvif,
+    banner: bannerAclReview,
+    bannerAvif: bannerAclReviewAvif,
     bannerAlt: 'Accounting documents and calculator, representing independent review of the ACL calculation and CECL methodology',
     intro: [
       'CRF Advisors performs an independent review of the Allowance for Credit Losses (ACL) calculation and the Current Expected Credit Loss (CECL) methodology implemented by management. Our review procedures focus on the completeness of the ACL computation and its supporting documentation, and on conformity of the CECL methodology with the Interagency Policy Statement on the Allowance for Credit Losses and applicable accounting standards.',
@@ -423,9 +343,7 @@ const SERVICE_PAGE_CONTENT = [
     related: [
       'ACL review pairs naturally with ',
       { to: '/consulting-services/cecl', label: 'CECL implementation and modeling' },
-      ', ',
-      { to: '/consulting-services/alll', label: 'ALLL methodology review' },
-      ', and ',
+      ' and ',
       { to: '/consulting-services/loan-review', label: 'independent loan review' },
       ', whose risk rating findings feed the allowance calculation. Training available for this topic: ',
       { to: '/consulting-services/training', label: 'CECL and ACL training' },
@@ -508,9 +426,7 @@ const SERVICE_PAGE_CONTENT = [
     related: [
       'After implementation, our ',
       { to: '/consulting-services/cecl-acl-review', label: 'CECL methodology and ACL review' },
-      ' provides ongoing independent validation. CECL methodology also integrates closely with the ',
-      { to: '/consulting-services/alll', label: 'ALLL/ACL framework' },
-      ', ',
+      ' provides ongoing independent validation. CECL methodology also integrates closely with ',
       { to: '/consulting-services/stress-testing', label: 'portfolio stress testing' },
       ', and ',
       { to: '/consulting-services/loan-review', label: 'loan review findings' },
@@ -530,22 +446,9 @@ const SERVICE_PAGE_CONTENT = [
     bannerAvif: bannerTrainingAvif,
     bannerAlt: 'Training room prepared for a credit risk management session, with financial charts on screen and materials at each seat',
     intro: [
-      'CRF Advisors provides credit risk management training for the credit, loan review, finance, and audit staff of banks, credit unions, non-profit organizations, and financial services companies. Curriculum spans the full allowance and credit analysis framework — ALLL methodology under ASC 450 and ASC 310, impaired loan valuation, CECL preparation and modeling, Troubled Debt Restructured (TDR) loans, and day-to-day credit analysis and monitoring — taught by the same senior credit professionals who perform our loan review and allowance engagements.',
+      'CRF Advisors provides credit risk management training for the credit, loan review, finance, and audit staff of banks, credit unions, non-profit organizations, and financial services companies. Curriculum spans the full allowance and credit analysis framework — impaired loan valuation, CECL preparation and modeling, Troubled Debt Restructured (TDR) loans, and day-to-day credit analysis and monitoring — taught by the same senior credit professionals who perform our loan review and allowance engagements.',
     ],
     sections: [
-      {
-        heading: 'ALLL Methodology Training',
-        paragraphs: [
-          'Allowance methodology remains the estimate examiners and auditors scrutinize most closely. Training grounds staff in the accounting standards behind each component of the calculation:',
-        ],
-        items: [
-          { term: 'ASC 450 (FAS 5 General Reserve)', desc: 'Pooled reserves for incurred losses: segmentation, historical loss rates, and qualitative factor frameworks.' },
-          { term: 'ASC 310-10 (FAS 114 Loan Impairment)', desc: 'Individually evaluated impaired loans: identification triggers, measurement alternatives, and documentation.' },
-          { term: 'ASC 310-20 (FAS 91 Loans)', desc: 'Nonrefundable fees and origination costs: deferral, amortization, and their effect on carrying value.' },
-          { term: 'ASC 310-30 (SOP 03-3 Credit Impaired Loans)', desc: 'Purchased credit-impaired loans: accretable yield, nonaccretable difference, and post-acquisition accounting.' },
-          { term: 'ALLL Modeling', desc: 'Building and documenting the full calculation: pooling, loss rate derivation, Q-factors, and directional consistency.' },
-        ],
-      },
       {
         heading: 'Impaired Loan Valuation',
         paragraphs: [
@@ -582,7 +485,7 @@ const SERVICE_PAGE_CONTENT = [
       },
     ],
     approach: [
-      { term: 'Taught by practitioners', desc: 'The professionals leading training perform loan review, ALLL, and CECL engagements year-round.' },
+      { term: 'Taught by practitioners', desc: 'The professionals leading training perform loan review, ACL, and CECL engagements year-round.' },
       { term: 'Built on your portfolio', desc: 'Sessions use your institution’s policies, loss history, and loan examples wherever possible.' },
       { term: 'Calibrated to the audience', desc: 'Technical depth for analysts; oversight frameworks for management, boards, and audit committees.' },
       { term: 'Practical takeaways', desc: 'Staff leave with worksheets, checklists, and procedures they can apply the next business day.' },
@@ -590,8 +493,6 @@ const SERVICE_PAGE_CONTENT = [
     related: [
       'Training reinforces the same frameworks we apply in ',
       { to: '/consulting-services/loan-review', label: 'independent loan review' },
-      ', ',
-      { to: '/consulting-services/alll', label: 'ALLL methodology review' },
       ', ',
       { to: '/consulting-services/cecl-acl-review', label: 'CECL methodology and ACL review' },
       ', and ',
@@ -645,11 +546,6 @@ export const SERVICE_SOURCES = {
     { label: 'Interagency Guidance on CRE Concentration Risk Management', url: 'https://www.ffiec.gov', verify: true },
     { label: 'FDIC — Supervisory guidance and resources', url: 'https://www.fdic.gov', verify: false },
   ],
-  'alll': [
-    { label: 'Interagency Policy Statement on Allowances for Credit Losses (2020)', url: 'https://www.ffiec.gov', verify: true },
-    { label: 'FASB — ASC 326 Financial Instruments — Credit Losses', url: 'https://www.fasb.org', verify: true },
-    { label: 'OCC — Allowance for Credit Losses resources', url: 'https://www.occ.gov', verify: true },
-  ],
   'cecl': [
     { label: 'FASB — Current Expected Credit Losses (ASC 326)', url: 'https://www.fasb.org', verify: true },
     { label: 'Federal Reserve — CECL supervisory resources', url: 'https://www.federalreserve.gov/supervisionreg.htm', verify: true },
@@ -661,7 +557,7 @@ export const SERVICE_SOURCES = {
     { label: 'FASB — ASU 2022-02 TDRs and Vintage Disclosures', url: 'https://www.fasb.org', verify: true },
   ],
   'training': [
-    { label: 'FFIEC — Interagency Policy Statement on the ALLL', url: 'https://www.ffiec.gov/pdf/alll.pdf', verify: false },
+    { label: 'Interagency Policy Statement on Allowances for Credit Losses (2020)', url: 'https://www.ffiec.gov', verify: true },
     { label: 'FASB — Accounting Standards Updates including ASC 326 (CECL)', url: 'https://www.fasb.org/page/PageContent?pageId=/standards/accounting-standards-updates.html', verify: false },
     { label: 'OCC — Comptroller’s Handbook: Loan Portfolio Management', url: 'https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/loan-portfolio-management/pub-ch-loan-portfolio-mgmt.pdf', verify: false },
     { label: 'Federal Reserve — SR 11-7: Guidance on Model Risk Management', url: 'https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm', verify: false },

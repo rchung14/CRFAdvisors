@@ -1,19 +1,18 @@
 # CRF Advisors, Inc.
 
-> Independent credit risk management firm based in Fort Washington, PA, serving banks, credit unions, savings institutions, non-profit organizations, and financial services companies across Pennsylvania, New Jersey, Delaware, Maryland, and beyond. Services include independent loan review, credit due diligence, portfolio stress testing, ALLL methodology review, and CECL implementation and review.
+> Independent credit risk management firm based in Fort Washington, PA, serving banks, credit unions, savings institutions, non-profit organizations, and financial services companies across Pennsylvania, New Jersey, Delaware, Maryland, and beyond. Services include independent loan review, credit due diligence, portfolio stress testing, and CECL implementation and Allowance for Credit Losses (ACL) review.
 
-CRF Advisors performs independent, third-party credit review engagements: validating risk ratings, identifying problem credits early, testing allowance (ALLL/ACL) calculations, and supporting regulatory examination readiness for institutions ranging from $40 million to $5 billion in assets.
+CRF Advisors performs independent, third-party credit review engagements: validating risk ratings, identifying problem credits early, testing Allowance for Credit Losses (ACL) calculations, and supporting regulatory examination readiness for institutions ranging from $40 million to $5 billion in assets.
 
 ## Services
 
-- [Consulting Services Overview](https://crfadvisors.com/consulting-services): All seven credit risk and loan review service lines
+- [Consulting Services Overview](https://crfadvisors.com/consulting-services): All six credit risk and loan review service lines
 - [Independent Loan Review](https://crfadvisors.com/consulting-services/loan-review): Objective third-party loan portfolio review, risk rating validation, and examiner readiness
 - [Credit Due Diligence](https://crfadvisors.com/consulting-services/due-diligence): Credit due diligence for bank M&A, branch acquisitions, and loan portfolio purchases
 - [Portfolio Stress Testing](https://crfadvisors.com/consulting-services/stress-testing): Scenario-based stress testing with credit loss and capital impact modeling
-- [ALLL Methodology & Review](https://crfadvisors.com/consulting-services/alll): ALLL/ACL methodology review and FFIEC Interagency Policy compliance support
 - [CECL Methodology & ACL Review](https://crfadvisors.com/consulting-services/cecl-acl-review): Independent review of the ACL calculation and CECL methodology
 - [CECL Implementation & Modeling](https://crfadvisors.com/consulting-services/cecl): End-to-end CECL implementation using vintage, PD x LGD, and DCF approaches
-- [Training](https://crfadvisors.com/consulting-services/training): Credit risk management training covering ALLL methodology, CECL, TDR loans, and credit analysis
+- [Training](https://crfadvisors.com/consulting-services/training): Credit risk management training covering CECL and ACL methodology, TDR loans, and credit analysis
 
 ## Company
 

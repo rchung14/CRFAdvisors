@@ -34,12 +34,14 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/consulting-services" element={<ConsultingServices />} />
           <Route path="/consulting" element={<Navigate to="/consulting-services" replace />} />
+          {/* ALLL service retired (superseded by CECL/ACL) */}
+          <Route path="/consulting-services/alll" element={<Navigate to="/consulting-services/cecl-acl-review" replace />} />
           <Route path="/consulting-services/:slug" element={<ServicePage />} />
           {/* Redirects from the earlier flat /services/* URLs to the nested ones */}
           <Route path="/services/loan-review" element={<Navigate to="/consulting-services/loan-review" replace />} />
           <Route path="/services/due-diligence" element={<Navigate to="/consulting-services/due-diligence" replace />} />
           <Route path="/services/portfolio-stress-testing" element={<Navigate to="/consulting-services/stress-testing" replace />} />
-          <Route path="/services/alll-methodology" element={<Navigate to="/consulting-services/alll" replace />} />
+          <Route path="/services/alll-methodology" element={<Navigate to="/consulting-services/cecl-acl-review" replace />} />
           <Route path="/services/cecl-implementation" element={<Navigate to="/consulting-services/cecl" replace />} />
           <Route path="/clients" element={<Clients />} />
           <Route path="/about" element={<About />} />

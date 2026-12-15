@@ -71,7 +71,7 @@ export default function About() {
               <Link to="/consulting-services/stress-testing">portfolio stress testing</Link>.
             </p>
             <p>
-              Specialties include implementation of ALLL methodology to ensure
+              Specialties include implementation of allowance (CECL/ACL) methodology to ensure
               compliance with{' '}
               <a href="https://www.ffiec.gov" target="_blank" rel="noopener noreferrer">
                 FFIEC

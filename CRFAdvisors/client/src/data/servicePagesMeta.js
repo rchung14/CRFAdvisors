@@ -7,7 +7,7 @@
 import bannerLoanReviewAvif from '../assets/svc-loan-review.avif'
 import bannerDueDiligenceAvif from '../assets/svc-due-diligence.avif'
 import bannerStressTestingAvif from '../assets/svc-stress-testing.avif'
-import bannerAlllAvif from '../assets/svc-alll.avif'
+import bannerAclReviewAvif from '../assets/svc-acl-review.avif'
 import bannerCeclAvif from '../assets/svc-cecl.avif'
 import bannerTrainingAvif from '../assets/svc-training.avif'
 
@@ -63,25 +63,8 @@ export const SERVICE_PAGE_META_LIST = [
     ],
   },
   {
-    slug: 'alll',
-    bannerAvif: bannerAlllAvif,
-    eyebrow: 'ALLL Methodology & Review',
-    breadcrumb: 'ALLL Methodology',
-    h1: 'ALLL/ACL Methodology Review and FFIEC Compliance Support',
-    metaTitle: 'ALLL Methodology Review & FFIEC Compliance | CRF Advisors',
-    metaDescription:
-      'Independent review and implementation support for ALLL/ACL methodology. FFIEC Interagency Policy compliance, impaired loan valuation, TDR and OREO accounting.',
-    faqs: [
-      { q: 'How often should the ALLL/ACL methodology be reviewed?', a: 'Annual independent validation is standard practice. Methodology changes require contemporaneous review and documentation.' },
-      { q: 'Do you replace our internal ALLL/ACL process?', a: 'No. We validate, support, and recommend improvements. The institution retains full ownership of the calculation, methodology, and documentation.' },
-      { q: 'Are you familiar with both ALLL and CECL frameworks?', a: 'Yes. Many institutions still operate under incurred-loss ALLL for sub-$1B portfolios; others transitioned to CECL but continue refining. We work with both.' },
-      { q: 'Can you support TDR accounting under the new CECL framework?', a: 'Yes. ASU 2022-02 eliminated TDR accounting for CECL adopters but introduced new disclosure requirements for loan modifications. We help institutions implement the new framework correctly.' },
-      { q: 'Do you coordinate directly with our external auditors?', a: 'Yes, and we typically encourage it. Our findings often align with auditor expectations and can streamline the year-end audit process.' },
-    ],
-  },
-  {
     slug: 'cecl-acl-review',
-    bannerAvif: bannerAlllAvif,
+    bannerAvif: bannerAclReviewAvif,
     eyebrow: 'CECL Methodology & ACL Review',
     breadcrumb: 'CECL Methodology & ACL Review',
     h1: 'Independent CECL Methodology and ACL Review',
@@ -119,14 +102,14 @@ export const SERVICE_PAGE_META_LIST = [
     eyebrow: 'Training',
     breadcrumb: 'Credit Risk Training',
     h1: 'Credit Risk Management Training for Financial Institution Staff',
-    metaTitle: 'Credit Risk Training: ALLL, CECL & TDR | CRF Advisors',
+    metaTitle: 'Credit Risk Training: CECL, ACL & TDR | CRF Advisors',
     metaDescription:
-      'Credit risk management training for bank and credit union staff covering ALLL methodology, CECL, TDR identification, impaired loan valuation, and credit analysis.',
+      'Credit risk management training for bank and credit union staff covering CECL and ACL methodology, TDR identification, impaired loan valuation, and credit analysis.',
     faqs: [
-      { q: 'What topics does CRF Advisors training cover?', a: 'Core modules cover ALLL methodology (ASC 450 general reserves, ASC 310-10 loan impairment, ASC 310-20 loan fees and costs, ASC 310-30 credit-impaired loans), impaired loan valuation, CECL preparation and modeling, identification and impairment valuation of Troubled Debt Restructured (TDR) loans, and credit analysis and monitoring including DSCR and LTV calculation.' },
+      { q: 'What topics does CRF Advisors training cover?', a: 'Core modules cover CECL preparation and modeling, impaired loan valuation, identification and impairment valuation of Troubled Debt Restructured (TDR) loans, and credit analysis and monitoring including DSCR and LTV calculation.' },
       { q: 'Who is this training designed for?', a: 'Credit department staff, loan officers, loan review personnel, finance and accounting teams, and audit committee or board members at banks, credit unions, and financial services companies. Content is calibrated to the audience — technical modeling for analysts, oversight frameworks for boards.' },
       { q: 'Does CRF Advisors help with CECL data requirements?', a: 'Yes. CECL training covers preparation, loan-level data requirements, and modeling, including what historical performance data your systems must capture and how it feeds vintage, PD x LGD, and discounted cash flow approaches.' },
-      { q: 'What ASC standards are covered in training?', a: 'ALLL modules cover ASC 450 (FAS 5 General Reserve), ASC 310-10 (FAS 114 Loan Impairment), ASC 310-20 (FAS 91 Loans), and ASC 310-30 (SOP 03-3 Credit Impaired Loans), plus ASC 326 (CECL) for expected-loss training.' },
+      { q: 'What ASC standards are covered in training?', a: 'Training centers on ASC 326 (CECL) and the Allowance for Credit Losses, including ASU 2022-02 loan modification disclosures.' },
       { q: 'Is training delivered on-site or remotely?', a: 'Either. Sessions are scheduled around your team and can run on-site at your institution or remotely, using your own credit policies and portfolio examples wherever possible.' },
     ],
   },

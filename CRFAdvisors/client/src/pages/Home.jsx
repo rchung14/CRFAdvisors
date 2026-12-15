@@ -36,7 +36,7 @@ export default function Home() {
               Tri-State area... the credit risk management function is more than just
               an assertion that a loan is properly classified, but also to evaluate
               for any potential impairment as well as determine the impact on the
-              Allowance for Loan Losses.&rdquo;
+              Allowance for Credit Losses.&rdquo;
             </blockquote>
             <figcaption className="hero__attribution">
               Ted Ahn, Team Leader, CRF Advisors
@@ -76,7 +76,7 @@ export default function Home() {
             Independent, objective analysis to support the credit decisions
             that matter most to your institution.
           </p>
-          <div className="services-grid services-grid--4-3">
+          <div className="services-grid">
             {SERVICES.map(({ id, slug, name, summary }) => (
               <article key={id} className="card service-card">
                 <h3>{name}</h3>

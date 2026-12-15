@@ -12,7 +12,6 @@ const SERVICE_OPTIONS = [
   'Loan Review',
   'Due Diligence',
   'Portfolio Stress Testing',
-  'ALLL Methodology',
   'CECL Methodology & ACL Review',
   'CECL Implementation',
   'Training',

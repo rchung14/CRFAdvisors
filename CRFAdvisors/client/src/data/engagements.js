@@ -8,7 +8,7 @@
 // Card fields:
 //   tag      -> short service label shown as an eyebrow/badge (reuse existing
 //               service names: 'Loan Review', 'Due Diligence', 'Stress Testing',
-//               'CECL', 'ALLL')
+//               'CECL', 'ACL Review')
 //   headline -> anonymized descriptor, e.g.
 //               'Independent Loan Review — $[X]B Community Bank, [State]'
 //   summary  -> 2–3 sentence anonymized scope + outcome

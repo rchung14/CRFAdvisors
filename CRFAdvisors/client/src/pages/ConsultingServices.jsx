@@ -26,12 +26,12 @@ export default function ConsultingServices() {
       <section className="section">
         <div className="container">
           <p className="eyebrow">Services</p>
-          <h2>Seven Core Credit Risk Services</h2>
+          <h2>Six Core Credit Risk Services</h2>
           <p className="section-sub">
             Each engagement is independent and scoped to your institution. Explore
             any service for methodology, scope, and answers to common questions.
           </p>
-          <div className="services-grid services-grid--4-3">
+          <div className="services-grid">
             {SERVICES.map(({ id, slug, name, summary }) => (
               <article key={id} className="card service-card">
                 <h3>{name}</h3>

@@ -5,7 +5,8 @@
     { "source": "/services/loan-review", "destination": "/consulting-services/loan-review", "permanent": true },
     { "source": "/services/due-diligence", "destination": "/consulting-services/due-diligence", "permanent": true },
     { "source": "/services/portfolio-stress-testing", "destination": "/consulting-services/stress-testing", "permanent": true },
-    { "source": "/services/alll-methodology", "destination": "/consulting-services/alll", "permanent": true },
+    { "source": "/services/alll-methodology", "destination": "/consulting-services/cecl-acl-review", "permanent": true },
+    { "source": "/consulting-services/alll", "destination": "/consulting-services/cecl-acl-review", "permanent": true },
     { "source": "/services/cecl-implementation", "destination": "/consulting-services/cecl", "permanent": true },
 
     { "source": "/about-us", "destination": "/about", "permanent": true },
@@ -13,7 +14,7 @@
     { "source": "/loan-review", "destination": "/consulting-services/loan-review", "permanent": true },
     { "source": "/due-diligence", "destination": "/consulting-services/due-diligence", "permanent": true },
     { "source": "/portfolio-stress-testing", "destination": "/consulting-services/stress-testing", "permanent": true },
-    { "source": "/alll-methodology-review", "destination": "/consulting-services/alll", "permanent": true },
+    { "source": "/alll-methodology-review", "destination": "/consulting-services/cecl-acl-review", "permanent": true },
     { "source": "/cecl-implementation-and-modeling", "destination": "/consulting-services/cecl", "permanent": true },
     { "source": "/training", "destination": "/consulting-services/training", "permanent": true }
   ],

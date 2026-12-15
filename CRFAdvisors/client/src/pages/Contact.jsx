@@ -13,7 +13,6 @@ const SERVICE_OPTIONS = [
   'Loan Review',
   'Due Diligence',
   'Portfolio Stress Testing',
-  'ALLL Methodology',
   'CECL Methodology & ACL Review',
   'CECL Implementation',
   'Training',
@@ -132,7 +131,7 @@ export default function Contact() {
               Most engagements begin with a short scoping discussion to understand
               your portfolio composition, recent examination history, and the
               outcome you need, whether that’s an independent loan review, CECL or
-              ALLL support, credit due diligence for a pending transaction, or
+              ACL support, credit due diligence for a pending transaction, or
               portfolio stress testing. From there we propose a scope, timeline,
               and fee tailored to your institution’s size and complexity.
             </p>

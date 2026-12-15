@@ -62,7 +62,7 @@ export const CLIENT_GROUPS = [
     label: 'Maryland',
     abbr: 'MD',
     blurb:
-      'Maryland institutions rely on CRF Advisors for loan review, ALLL methodology support, and regulatory compliance.',
+      'Maryland institutions rely on CRF Advisors for loan review, CECL and ACL methodology support, and regulatory compliance.',
     clients: [
       { name: 'Congressional Bank', city: 'Bethesda, MD' },
       { name: 'Jarrettsville Federal Savings and Loan', city: 'Jarrettsville, MD' },

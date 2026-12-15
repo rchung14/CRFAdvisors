@@ -56,7 +56,7 @@ the page H1 — creates gravity without letting decoration overpower content.
 ```css
 /* Font stacks */
 --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
---font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+--font-body:    'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
 /* Scale — fluid type with clamp() */
 --text-hero:    clamp(2.25rem, 5vw, 3.5rem);    /* H1 only: Playfair Display */

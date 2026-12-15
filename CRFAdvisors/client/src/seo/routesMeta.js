@@ -97,7 +97,7 @@ export const ROUTES_META = {
     path: '/consulting-services',
     title: 'Loan Review & Credit Risk Consulting Services | CRF Advisors',
     description:
-      'Independent loan review, credit due diligence, CECL implementation, portfolio stress testing, and ALLL methodology review for banks and FCUs.',
+      'Independent loan review, credit due diligence, CECL implementation, portfolio stress testing, and ACL review for banks and FCUs.',
     schemas: [
       ORG_SCHEMA,
       breadcrumbSchema('Consulting Services', '/consulting-services'),

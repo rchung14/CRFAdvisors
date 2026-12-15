@@ -20,7 +20,7 @@ export default {
       },
       fontFamily: {
         display: ['"Playfair Display"', 'Georgia', 'serif'],
-        body: ['Inter', 'system-ui', 'sans-serif'],
+        body: ['Lato', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
         'blue-gradient': 'linear-gradient(135deg, #1A4480 0%, #2E7FD9 100%)',
