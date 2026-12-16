@@ -6,9 +6,9 @@ import { HERO_SIZES } from '../data/photos'
  * overlay when `photo` (from data/photos.js) is provided. Breadcrumb + white Playfair H1.
  * Pass `parent={{ label, to }}` for an intermediate breadcrumb crumb.
  */
-export default function PageHero({ title, breadcrumb, subtext, parent, photo, imageAlt, focus, tall }) {
+export default function PageHero({ title, breadcrumb, subtext, parent, photo, imageAlt, focus }) {
   return (
-    <section className={`page-hero${photo ? ' page-hero--photo' : ''}${tall ? ' page-hero--tall' : ''}`}>
+    <section className={`page-hero${photo ? ' page-hero--photo' : ''}`}>
       {photo && (
         <>
           <picture>

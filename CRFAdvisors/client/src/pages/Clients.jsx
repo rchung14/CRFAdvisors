@@ -19,7 +19,6 @@ export default function Clients() {
         subtext="25+ years of independent credit review engagements with community banks, savings institutions, and credit unions."
         photo={photo('page-clients')}
         focus="center 32%"
-        tall
         imageAlt="Advisory meeting between a CRF Advisors consultant and a client institution"
       />
 

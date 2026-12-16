@@ -19,7 +19,6 @@ export default function ConsultingServices() {
         subtext="Independent, objective credit risk management consulting for banks, credit unions, non-profit organizations, and financial services companies."
         photo={photo('svc-hub')}
         focus="center 25%"
-        tall
         imageAlt="Professionals in a boardroom presentation, representing CRF Advisors' credit risk and loan review consulting services"
       />
 
