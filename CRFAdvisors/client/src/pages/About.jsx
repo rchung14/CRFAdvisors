@@ -51,6 +51,7 @@ export default function About() {
         breadcrumb="About Us"
         photo={photo('page-about')}
         focus="center 57%"
+        tall
         imageAlt="Professionals meeting around a conference table"
       />
 
