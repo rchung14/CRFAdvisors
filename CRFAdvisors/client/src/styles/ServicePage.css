@@ -145,7 +145,19 @@
 
 .aside-toc ul {
   border-left: 2px solid var(--gray-light);
-  padding-left: var(--sp-2);
+}
+
+.page .aside-toc li a:not(.btn) {
+  display: block;
+  margin-left: -2px;
+  padding-left: calc(var(--sp-2) - 1px);
+  border-left: 3px solid transparent;
+}
+
+.page .aside-toc li a.is-active {
+  color: var(--navy-dark);
+  font-weight: 700;
+  border-left-color: var(--blue-mid);
 }
 
 .aside-contact {

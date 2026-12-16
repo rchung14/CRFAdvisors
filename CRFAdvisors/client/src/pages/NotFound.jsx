@@ -11,7 +11,7 @@ export default function NotFound() {
   const { pathname } = useLocation()
 
   return (
-    <main className="page">
+    <main id="main" tabIndex={-1} className="page">
       <Seo
         title="Page Not Found | CRF Advisors"
         description="The page you are looking for does not exist."

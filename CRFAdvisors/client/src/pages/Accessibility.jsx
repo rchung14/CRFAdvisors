@@ -6,14 +6,14 @@ import '../styles/Legal.css'
 
 export default function Accessibility() {
   return (
-    <main className="page">
+    <main id="main" tabIndex={-1} className="page">
       <Seo {...ROUTES_META['/accessibility']} />
 
       <PageHero title="Accessibility Statement" breadcrumb="Accessibility Statement" />
 
       <section className="section">
         <div className="container legal">
-          <p className="legal__updated">Last updated: July 12, 2026</p>
+          <p className="legal__updated">Last updated: December 15, 2026</p>
 
           <p>
             CRF Advisors, Inc. is committed to ensuring that our website is
@@ -39,6 +39,7 @@ export default function Accessibility() {
             <li>Color contrast that meets WCAG AA ratios for text</li>
             <li>Links distinguishable by more than color alone</li>
             <li>Full keyboard navigability, including the mobile menu</li>
+            <li>A &ldquo;Skip to main content&rdquo; link and visible focus indicators for keyboard users</li>
             <li>Labels and error messages on all contact form fields</li>
             <li>Support for reduced-motion preferences</li>
             <li>Readable, resizable text that reflows on zoom</li>

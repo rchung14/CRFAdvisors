@@ -5,21 +5,19 @@ import { ROUTES_META } from '../seo/routesMeta'
 import PageHero from '../components/PageHero'
 import CTABanner from '../components/CTABanner'
 import { SERVICES, APPROACH, PROCESS_STEPS } from '../data/services'
-import hubBanner from '../assets/svc-hub.webp'
-import hubBannerAvif from '../assets/svc-hub.avif'
+import { photo } from '../data/photos'
 import '../styles/Services.css'
 
 export default function ConsultingServices() {
   return (
-    <main className="page">
+    <main id="main" tabIndex={-1} className="page">
       <Seo {...ROUTES_META['/consulting-services']} />
 
       <PageHero
         title="Credit Risk & Loan Review Consulting Services"
         breadcrumb="Consulting Services"
         subtext="Independent, objective credit risk management consulting for banks, credit unions, non-profit organizations, and financial services companies."
-        image={hubBanner}
-        imageAvif={hubBannerAvif}
+        photo={photo('svc-hub')}
         imageAlt="Professionals in a boardroom presentation, representing CRF Advisors' credit risk and loan review consulting services"
       />
 

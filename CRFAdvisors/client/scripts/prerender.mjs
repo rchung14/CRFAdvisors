@@ -6,6 +6,7 @@
 //   vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs
 
 import fs from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -17,12 +18,14 @@ const escapeHtml = (s) =>
 // Single LCP image preload per page, swapped into the <!--HERO_IMAGE_PRELOAD-->
 // marker near the top of <head> (see index.html) — the prerendered
 // <img>/<picture> markup sits too deep in <body> for the preload scanner to
-// find it early on its own (see routesMeta.js heroImageAvif comment), and
+// find it early on its own (see routesMeta.js heroImage comment), and
 // appending it at the end of <head> would put it after the ~25 KiB inlined
 // stylesheet, again too late for early discovery.
-function heroPreloadTag({ heroImageAvif }) {
-  return heroImageAvif
-    ? `<link rel="preload" as="image" type="image/avif" href="${heroImageAvif}" fetchpriority="high" />`
+function heroPreloadTag({ heroImage }) {
+  // Same srcset + sizes as the <picture> AVIF <source>, so the browser
+  // preloads exactly the file it will render (800w on phones, 1600w desktop).
+  return heroImage
+    ? `<link rel="preload" as="image" type="image/avif" imagesrcset="${heroImage.avifSrcset}" imagesizes="${heroImage.sizes}" fetchpriority="high" />`
     : ''
 }
 
@@ -172,6 +175,51 @@ for (const meta of Object.values(ROUTES_META)) {
   fs.writeFileSync(path.join(outDir, 'index.html'), html)
   process.stdout.write(`prerendered ${meta.path}\n`)
 }
+
+// ---------- sitemap.xml ----------
+// Generated from the routes on every build so it can never list a deleted
+// page. lastmod = date of the last git commit touching the files a page is
+// built from (falls back to today if git history is unavailable).
+const SERVICE_SRC = [
+  'src/pages/ServicePage.jsx',
+  'src/components/ServiceHero.jsx',
+  'src/data/servicePages.js',
+  'src/data/servicePagesMeta.js',
+  'src/styles/ServicePage.css',
+]
+const SITEMAP_SOURCES = {
+  '/': ['src/pages/Home.jsx', 'src/styles/Home.css', 'src/data/services.js'],
+  '/consulting-services': ['src/pages/ConsultingServices.jsx', 'src/styles/Services.css', 'src/data/services.js'],
+  '/clients': ['src/pages/Clients.jsx', 'src/data/clients.js'],
+  '/about': ['src/pages/About.jsx', 'src/data/team.js'],
+  '/contact': ['src/pages/Contact.jsx'],
+}
+const today = new Date().toISOString().slice(0, 10)
+function lastmod(files) {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { cwd: root })
+      .toString()
+      .trim()
+    return out || today
+  } catch {
+    return today
+  }
+}
+const sitemapRoutes = Object.values(ROUTES_META)
+  .map((m) => m.path)
+  .filter((p) => SITEMAP_SOURCES[p] || p.startsWith('/consulting-services/'))
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapRoutes
+  .map((p) => {
+    const files = SITEMAP_SOURCES[p] || SERVICE_SRC
+    return `  <url>\n    <loc>${SITE_URL}${p === '/' ? '/' : p}</loc>\n    <lastmod>${lastmod(files)}</lastmod>\n  </url>`
+  })
+  .join('\n')}
+</urlset>
+`
+fs.writeFileSync(path.join(root, 'dist/sitemap.xml'), sitemap)
+process.stdout.write(`sitemap.xml: ${sitemapRoutes.length} URLs\n`)
 
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true })
 fs.rmSync(path.join(root, 'dist/.vite'), { recursive: true, force: true })

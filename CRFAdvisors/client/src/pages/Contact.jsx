@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { MapPin, Phone, Mail, Clock } from 'lucide-react'
 import Seo from '../components/Seo'
 import { ROUTES_META } from '../seo/routesMeta'
 import PageHero from '../components/PageHero'
 import { API_URL, CONTACT } from '../config'
-import heroImg from '../assets/page-contact.webp'
-import heroImgAvif from '../assets/page-contact.avif'
+import { photo } from '../data/photos'
 import '../styles/Contact.css'
 
 const SERVICE_OPTIONS = [
@@ -102,15 +101,14 @@ export default function Contact() {
   }
 
   return (
-    <main className="page">
+    <main id="main" tabIndex={-1} className="page">
       <Seo {...ROUTES_META['/contact']} />
 
       <PageHero
         title="Get in Touch"
         breadcrumb="Contact Us"
         subtext="Looking to see if a CRF Advisors service is a good fit? Fill out the form and we'll follow up promptly."
-        image={heroImg}
-        imageAvif={heroImgAvif}
+        photo={photo('page-contact')}
         imageAlt="Business professionals in discussion, representing a consultation with CRF Advisors"
       />
 
@@ -254,6 +252,13 @@ export default function Contact() {
                     onChange={handleChange}
                   />
                 </div>
+
+                <p className="form-notice">
+                  Please do not include confidential customer, borrower, or
+                  account information in this form. We use what you submit only
+                  to respond to your inquiry, as described in our{' '}
+                  <Link to="/privacy">Privacy Policy</Link>.
+                </p>
 
                 <div className="form-actions">
                   <button

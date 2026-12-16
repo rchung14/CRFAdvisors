@@ -5,21 +5,19 @@ import PageHero from '../components/PageHero'
 import CTABanner from '../components/CTABanner'
 import { CLIENT_GROUPS, CLIENT_COUNT } from '../data/clients'
 // import { ENGAGEMENTS } from '../data/engagements' // re-enable with the engagement summaries section below
-import heroImg from '../assets/page-clients.webp'
-import heroImgAvif from '../assets/page-clients.avif'
+import { photo } from '../data/photos'
 import '../styles/Clients.css'
 
 export default function Clients() {
   return (
-    <main className="page">
+    <main id="main" tabIndex={-1} className="page">
       <Seo {...ROUTES_META['/clients']} />
 
       <PageHero
         title="Current and Previous Clients"
         breadcrumb="Clients"
         subtext="25+ years of independent credit review engagements with community banks, savings institutions, and credit unions."
-        image={heroImg}
-        imageAvif={heroImgAvif}
+        photo={photo('page-clients')}
         imageAlt="Advisory meeting between a CRF Advisors consultant and a client institution"
       />
 

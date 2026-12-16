@@ -90,6 +90,13 @@
   overflow: hidden;
 }
 
+.form-notice {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--gray-dark);
+  margin-bottom: var(--sp-2);
+}
+
 .form-actions {
   display: flex;
   justify-content: flex-end;

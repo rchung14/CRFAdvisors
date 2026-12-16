@@ -1,20 +1,21 @@
 import { Link } from 'react-router-dom'
 import Button from './Button'
+import { HERO_SIZES } from '../data/photos'
 
 /**
  * Service-page hero: navy copy panel with an angled edge over a full-color
  * photo (same language as the homepage hero, shorter). Stacks on narrow
  * screens. Styles: .service-hero in ServicePage.css.
  */
-export default function ServiceHero({ eyebrow, title, subtext, breadcrumb, image, imageAvif, imageAlt }) {
+export default function ServiceHero({ eyebrow, title, subtext, breadcrumb, photo, imageAlt }) {
   return (
     <section className="service-hero">
       <picture className="service-hero__media">
-        {imageAvif && <source srcSet={imageAvif} type="image/avif" />}
-        <source srcSet={image} type="image/webp" />
+        <source srcSet={photo.avifSrcset} sizes={HERO_SIZES.split} type="image/avif" />
+        <source srcSet={photo.webpSrcset} sizes={HERO_SIZES.split} type="image/webp" />
         <img
           className="service-hero__photo"
-          src={image}
+          src={photo.webp}
           alt={imageAlt || ''}
           fetchPriority="high"
           loading="eager"

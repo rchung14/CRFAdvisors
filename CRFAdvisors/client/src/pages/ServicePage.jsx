@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useParams, Navigate, Link } from 'react-router-dom'
 import { Check, Phone, Mail } from 'lucide-react'
 import Seo from '../components/Seo'
@@ -11,6 +12,7 @@ import { SERVICE_PAGE_BY_SLUG, WHY_CRF, SERVICE_SOURCES } from '../data/serviceP
 import { SERVICES } from '../data/services'
 import { CLIENT_COUNT } from '../data/clients'
 import { CONTACT } from '../config'
+import { photo } from '../data/photos'
 import '../styles/ServicePage.css'
 
 const slugify = (text) =>
@@ -90,9 +92,37 @@ function relatedServices(page) {
   return out
 }
 
+// Id of the section currently being read, for the sidebar's "On this page"
+// highlight. Client-only (starts null, so server and client HTML match).
+function useActiveSection(ids) {
+  const [active, setActive] = useState(null)
+  const key = ids.join('|')
+  useEffect(() => {
+    const els = key
+      .split('|')
+      .map((id) => document.getElementById(id))
+      .filter(Boolean)
+    if (!els.length || !('IntersectionObserver' in window)) return undefined
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting)
+        if (visible.length) setActive(visible[0].target.id)
+      },
+      // A section counts as "current" while it crosses the upper third of the viewport.
+      { rootMargin: '-20% 0px -65% 0px' }
+    )
+    els.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [key])
+  return active
+}
+
 export default function ServicePage() {
   const { slug } = useParams()
   const page = SERVICE_PAGE_BY_SLUG[slug]
+  const activeId = useActiveSection(
+    page ? [...page.sections.map((s) => slugify(s.heading)), 'faq'] : []
+  )
 
   // Unknown slug: send back to the services hub.
   if (!page) return <Navigate to="/consulting-services" replace />
@@ -102,7 +132,7 @@ export default function ServicePage() {
   const toc = [...sections.map(({ id, heading }) => ({ id, heading })), { id: 'faq', heading: 'FAQ' }]
 
   return (
-    <main className="page service-detail-page">
+    <main id="main" tabIndex={-1} className="page service-detail-page">
       <Seo {...ROUTES_META[`/consulting-services/${slug}`]} />
 
       <ServiceHero
@@ -110,8 +140,7 @@ export default function ServicePage() {
         title={page.h1}
         subtext={page.metaDescription}
         breadcrumb={page.breadcrumb}
-        image={page.banner}
-        imageAvif={page.bannerAvif}
+        photo={photo(page.photoName)}
         imageAlt={page.bannerAlt}
       />
 
@@ -163,7 +192,13 @@ export default function ServicePage() {
                 <ul>
                   {toc.map(({ id, heading }) => (
                     <li key={id}>
-                      <a href={`#${id}`}>{heading}</a>
+                      <a
+                        href={`#${id}`}
+                        className={activeId === id ? 'is-active' : undefined}
+                        aria-current={activeId === id ? 'location' : undefined}
+                      >
+                        {heading}
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -206,8 +241,8 @@ export default function ServicePage() {
               <dd>$40M&ndash;$5B</dd>
             </div>
             <div>
-              <dt>Years in banking</dt>
-              <dd>25+</dd>
+              <dt>Founded</dt>
+              <dd>2010</dd>
             </div>
           </dl>
         </div>

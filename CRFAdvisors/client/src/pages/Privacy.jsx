@@ -6,14 +6,14 @@ import '../styles/Legal.css'
 
 export default function Privacy() {
   return (
-    <main className="page">
+    <main id="main" tabIndex={-1} className="page">
       <Seo {...ROUTES_META['/privacy']} />
 
       <PageHero title="Privacy Policy" breadcrumb="Privacy Policy" />
 
       <section className="section">
         <div className="container legal">
-          <p className="legal__updated">Last updated: December 7, 2026</p>
+          <p className="legal__updated">Last updated: December 15, 2026</p>
 
           <p>
             CRF Advisors, Inc. ("CRF Advisors," "we," "us," or "our") respects
@@ -28,6 +28,12 @@ export default function Privacy() {
             address, phone number, and the contents of your message. We do not
             require you to create an account, and we do not collect payment
             information through this website.
+          </p>
+          <p>
+            Please do not submit confidential customer, borrower, or account
+            information through the contact form. If an engagement requires
+            sharing confidential information, we will arrange a secure method
+            under a written agreement.
           </p>
 
           <h2>How We Use Your Information</h2>
@@ -74,6 +80,14 @@ export default function Privacy() {
           <p>
             We retain business correspondence only as long as needed for the
             purposes described above or as required by law.
+          </p>
+
+          <h2>Your Choices</h2>
+          <p>
+            You may ask us what information we hold about you from this
+            website, or ask us to correct or delete it, by contacting us using
+            the details below. We will respond within a reasonable time,
+            subject to any records we are required to keep by law.
           </p>
 
           <h2>Children's Privacy</h2>
