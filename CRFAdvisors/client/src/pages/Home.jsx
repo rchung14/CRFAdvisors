@@ -9,7 +9,7 @@ import { CLIENT_GROUPS, CLIENT_COUNT } from '../data/clients'
 import { photo, HERO_SIZES } from '../data/photos'
 import '../styles/Home.css'
 
-const HERO_PHOTO = photo('page-about')
+const HERO_PHOTO = photo('page-home')
 
 export default function Home() {
   // First 12 institutions (across states) for the homepage trust-bar pills.
@@ -27,9 +27,9 @@ export default function Home() {
             className="hero__photo"
             src={HERO_PHOTO.webp}
             width="1600"
-            height="1061"
+            height="1066"
             fetchPriority="high"
-            alt="Credit professionals meeting around a boardroom table"
+            alt="Glass office towers seen from street level"
           />
         </picture>
         <div className="hero__panel" aria-hidden="true" />

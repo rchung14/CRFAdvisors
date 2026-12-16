@@ -325,12 +325,7 @@ h4 {
 .page-hero--photo {
   position: relative;
   overflow: hidden;
-  min-height: 240px;
-}
-
-/* Taller banner so more of the photo shows (About, Clients). */
-.page-hero--tall {
-  min-height: 300px;
+  min-height: 275px;
 }
 
 .page-hero__photo {
@@ -488,8 +483,8 @@ h4 {
     padding: var(--sp-4) 0;
   }
 
-  .page-hero--tall {
-    min-height: 220px;
+  .page-hero--photo {
+    min-height: 200px;
   }
 
   .cta-banner {

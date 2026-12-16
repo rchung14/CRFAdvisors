@@ -87,7 +87,7 @@ export const ROUTES_META = {
     description:
       'Independent loan review, credit review, CECL, and portfolio stress testing for banks and credit unions in Pennsylvania, New Jersey, Delaware, and Maryland.',
     schemas: [ORG_SCHEMA, WEBSITE_SCHEMA],
-    heroImage: { ...photo('page-about'), sizes: HERO_SIZES.split },
+    heroImage: { ...photo('page-home'), sizes: HERO_SIZES.split },
   },
   '/consulting-services': {
     path: '/consulting-services',
