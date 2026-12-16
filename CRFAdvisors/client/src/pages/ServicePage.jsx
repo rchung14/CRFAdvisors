@@ -1,32 +1,98 @@
 import { useParams, Navigate, Link } from 'react-router-dom'
+import { Check, Phone, Mail } from 'lucide-react'
 import Seo from '../components/Seo'
 import { ROUTES_META } from '../seo/routesMeta'
-import PageHero from '../components/PageHero'
+import ServiceHero from '../components/ServiceHero'
+import ServiceCard from '../components/ServiceCard'
+import Button from '../components/Button'
 import CTABanner from '../components/CTABanner'
 import FaqAccordion from '../components/FaqAccordion'
 import { SERVICE_PAGE_BY_SLUG, WHY_CRF, SERVICE_SOURCES } from '../data/servicePages'
+import { SERVICES } from '../data/services'
+import { CLIENT_COUNT } from '../data/clients'
+import { CONTACT } from '../config'
 import '../styles/ServicePage.css'
 
-function SectionList({ items, ordered }) {
-  const Tag = ordered ? 'ol' : 'ul'
+const slugify = (text) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+
+function SectionList({ items }) {
   return (
-    <Tag className={`service-page__list${ordered ? ' service-page__list--ordered' : ''}`}>
-      {items.map((item, i) => (
+    <ul className="service-page__list">
+      {items.map((item) => (
         <li key={typeof item === 'string' ? item : item.term} className="service-page__item">
-          {ordered && <span className="service-page__num" aria-hidden="true">{i + 1}</span>}
-          <span>
-            {typeof item === 'string' ? (
-              item
-            ) : (
-              <>
-                <strong>{item.term}.</strong> {item.desc}
-              </>
-            )}
-          </span>
+          {typeof item === 'string' ? (
+            item
+          ) : (
+            <>
+              <strong>{item.term}.</strong> {item.desc}
+            </>
+          )}
         </li>
       ))}
-    </Tag>
+    </ul>
   )
+}
+
+// Numbered methodology steps as a vertical timeline.
+function Timeline({ items }) {
+  return (
+    <ol className="timeline">
+      {items.map((item, i) => {
+        const term = typeof item === 'string' ? null : item.term
+        const desc = typeof item === 'string' ? item : item.desc
+        return (
+          <li key={term || desc} className="timeline__step">
+            <span className="timeline__num" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div className="timeline__body">
+              {term && <h3 className="timeline__title">{term}</h3>}
+              <p className="timeline__desc">{desc}</p>
+            </div>
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+
+// "What You Receive" as a grid of deliverable cards.
+function Deliverables({ items }) {
+  return (
+    <ul className="deliverable-cards">
+      {items.map((item) => (
+        <li key={item} className="deliverable-card">
+          <span className="deliverable-card__icon" aria-hidden="true">
+            <Check size={16} strokeWidth={2.5} />
+          </span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+// Up to three related services: the ones the page's own copy links to first,
+// then the rest in catalogue order.
+function relatedServices(page) {
+  const linked = page.related
+    .filter((part) => typeof part !== 'string')
+    .map((part) => part.to.replace('/consulting-services/', ''))
+  const order = [...linked, ...SERVICES.map((s) => s.slug)]
+  const seen = new Set([page.slug])
+  const out = []
+  for (const slug of order) {
+    if (seen.has(slug)) continue
+    seen.add(slug)
+    const svc = SERVICES.find((s) => s.slug === slug)
+    if (svc) out.push(svc)
+    if (out.length === 3) break
+  }
+  return out
 }
 
 export default function ServicePage() {
@@ -36,108 +102,158 @@ export default function ServicePage() {
   // Unknown slug: send back to the services hub.
   if (!page) return <Navigate to="/consulting-services" replace />
 
-  const { icon: Icon } = page
   const sources = SERVICE_SOURCES[slug] || []
+  const sections = page.sections.map((s) => ({ ...s, id: slugify(s.heading) }))
+  const toc = [...sections.map(({ id, heading }) => ({ id, heading })), { id: 'faq', heading: 'FAQ' }]
 
   return (
     <main className="page service-detail-page">
       <Seo {...ROUTES_META[`/consulting-services/${slug}`]} />
 
-      <PageHero
+      <ServiceHero
+        eyebrow={page.eyebrow}
         title={page.h1}
+        subtext={page.metaDescription}
         breadcrumb={page.breadcrumb}
-        parent={{ label: 'Consulting Services', to: '/consulting-services' }}
         image={page.banner}
         imageAvif={page.bannerAvif}
         imageAlt={page.bannerAlt}
       />
 
-      {/* Intro / definition */}
-      <section className="section">
-        <div className="container service-page__intro-grid">
-          <div className="service-page__icon-col">
-            <span className="service-page__icon" aria-hidden="true">
-              <Icon size={28} strokeWidth={1.5} />
-            </span>
-          </div>
-          <div className="text-block">
-            {page.intro.map((text) => (
-              <p key={text.slice(0, 32)} className="service-page__lead">
-                {text}
-              </p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Content sections, alternating backgrounds */}
-      {page.sections.map((section, i) => (
-        <section
-          key={section.heading}
-          className={`section${i % 2 === 0 ? ' section--off-white' : ''}`}
-        >
-          <div className="container">
-            <div className="service-page__head text-block">
-              <h2>{section.heading}</h2>
-              {section.paragraphs?.map((text) => (
-                <p key={text.slice(0, 32)} className="service-page__para">
+      {/* Main content with sticky sidebar */}
+      <section className="section service-body">
+        <div className="container service-layout">
+          <div className="service-main">
+            <div className="service-intro">
+              {page.intro.map((text) => (
+                <p key={text.slice(0, 32)} className="service-page__lead">
                   {text}
                 </p>
               ))}
-              {section.itemsLead && (
-                <p className="service-page__para">{section.itemsLead}</p>
-              )}
             </div>
-            {section.items &&
-              (section.heading === 'What You Receive' ? (
-                <ul className="deliverables">
-                  {section.items.map((item) => (
-                    <li key={item} className="deliverables__item">
-                      {item}
+
+            {sections.map((section) => {
+              const isDeliverables = section.heading === 'What You Receive'
+              return (
+                <section key={section.id} id={section.id} className="service-block">
+                  <h2>{section.heading}</h2>
+                  {section.paragraphs?.map((text) => (
+                    <p key={text.slice(0, 32)} className="service-page__para">
+                      {text}
+                    </p>
+                  ))}
+                  {section.itemsLead && <p className="service-page__para">{section.itemsLead}</p>}
+                  {section.items &&
+                    (isDeliverables ? (
+                      <Deliverables items={section.items} />
+                    ) : section.ordered ? (
+                      <Timeline items={section.items} />
+                    ) : (
+                      <SectionList items={section.items} />
+                    ))}
+                </section>
+              )
+            })}
+
+            <section id="faq" className="service-block">
+              <h2>{page.eyebrow} FAQ</h2>
+              <FaqAccordion items={page.faqs} />
+            </section>
+          </div>
+
+          <aside className="service-aside" aria-label="Page navigation and contact">
+            <div className="service-aside__inner">
+              <nav className="aside-card aside-toc" aria-label="On this page">
+                <p className="aside-card__label">On this page</p>
+                <ul>
+                  {toc.map(({ id, heading }) => (
+                    <li key={id}>
+                      <a href={`#${id}`}>{heading}</a>
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <SectionList items={section.items} ordered={section.ordered} />
-              ))}
-          </div>
-        </section>
-      ))}
+              </nav>
 
-      {/* FAQ */}
-      <section className="section">
-        <div className="container">
-          <h2>{page.eyebrow} FAQ</h2>
-          <FaqAccordion items={page.faqs} />
+              <div className="aside-card aside-contact">
+                <p className="aside-contact__title">Talk to a senior credit professional</p>
+                <p className="aside-contact__text">
+                  Scope an engagement around your portfolio, timeline, and examination cycle.
+                </p>
+                <Button to="/contact" variant="white">
+                  Contact Us
+                </Button>
+                <a className="aside-contact__line" href={CONTACT.phoneHref}>
+                  <Phone size={14} aria-hidden="true" /> {CONTACT.phone}
+                </a>
+                <a className="aside-contact__line" href={`mailto:${CONTACT.email}`}>
+                  <Mail size={14} aria-hidden="true" /> {CONTACT.email}
+                </a>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
-      {/* Our approach */}
+      {/* Navy stats band */}
+      <section className="service-stats">
+        <div className="container service-stats__inner">
+          <p className="service-stats__lead">
+            Senior-led credit review trusted by community banks, credit unions, and
+            financial institutions since 2010.
+          </p>
+          <dl className="service-stats__list">
+            <div>
+              <dt>Institutions served</dt>
+              <dd>{CLIENT_COUNT}+</dd>
+            </div>
+            <div>
+              <dt>Portfolios reviewed</dt>
+              <dd>$40M&ndash;$5B</dd>
+            </div>
+            <div>
+              <dt>Years in banking</dt>
+              <dd>25+</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      {/* How we work + Why CRF, side by side */}
       <section className="section section--off-white">
-        <div className="container">
-          <h2>How We Work</h2>
-          <ul className="service-page__approach">
-            {page.approach.map(({ term, desc }) => (
-              <li key={term}>
-                <strong>{term}.</strong> {desc}
-              </li>
-            ))}
-          </ul>
+        <div className="container service-why">
+          <div>
+            <h2>How We Work</h2>
+            <ul className="service-page__approach">
+              {page.approach.map(({ term, desc }) => (
+                <li key={term}>
+                  <strong>{term}.</strong> {desc}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2>Why Institutions Choose CRF Advisors</h2>
+            <ul className="service-page__approach">
+              {WHY_CRF.map(({ term, desc }) => (
+                <li key={term}>
+                  <strong>{term}.</strong> {desc}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      {/* Why CRF (shared trust block) */}
+      {/* Related services as photo hover cards */}
       <section className="section">
         <div className="container">
-          <h2>Why Institutions Choose CRF Advisors</h2>
-          <ul className="service-page__approach">
-            {WHY_CRF.map(({ term, desc }) => (
-              <li key={term}>
-                <strong>{term}.</strong> {desc}
-              </li>
+          <p className="eyebrow">Related Services</p>
+          <h2>Often Paired With This Engagement</h2>
+          <div className="services-grid service-related">
+            {relatedServices(page).map(({ id, slug: s, name, summary }) => (
+              <ServiceCard key={id} slug={s} name={name} summary={summary} />
             ))}
-          </ul>
-
+          </div>
           <p className="service-page__related">
             {page.related.map((part, i) =>
               typeof part === 'string' ? (
@@ -154,7 +270,7 @@ export default function ServicePage() {
 
       {/* Authoritative / regulatory sources (editorial outbound citations) */}
       {sources.length > 0 && (
-        <section className="section section--off-white">
+        <section className="section section--off-white service-sources">
           <div className="container">
             <h2>Regulatory &amp; Authoritative Sources</h2>
             <p className="service-page__para text-block">
