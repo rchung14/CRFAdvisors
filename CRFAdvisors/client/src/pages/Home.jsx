@@ -111,9 +111,12 @@ export default function Home() {
               examiners.
             </p>
             <ol className="approach__grid approach__grid--steps">
-              {PROCESS_STEPS.map(({ title, body }) => (
+              {PROCESS_STEPS.map(({ title, body }, i) => (
                 <li key={title} className="approach__item">
-                  <h3>{title}</h3>
+                  <h3>
+                    <span className="approach__step" aria-hidden="true">{i + 1}.</span>{' '}
+                    {title}
+                  </h3>
                   <p>{body}</p>
                 </li>
               ))}
