@@ -13,6 +13,10 @@ on:
     - cron: '0 11 * * *' # 6 AM Eastern (11:00 UTC)
   workflow_dispatch:
 
+# Needed for the keep-alive step below.
+permissions:
+  actions: write
+
 jobs:
   rebuild:
     runs-on: ubuntu-latest
@@ -23,3 +27,11 @@ jobs:
         run: |
           if [ -z "$HOOK" ]; then echo "VERCEL_DEPLOY_HOOK_URL not set; skipping"; exit 0; fi
           curl -fsS -X POST "$HOOK"
+
+      # GitHub pauses scheduled workflows in public repos after 60 days with
+      # no commits. Re-enabling the workflow through the API resets that
+      # timer, so the daily rebuild keeps running even if nobody pushes.
+      - name: Keep schedule alive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable daily-rebuild.yml --repo "${{ github.repository }}"
