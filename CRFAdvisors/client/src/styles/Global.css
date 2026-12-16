@@ -325,7 +325,7 @@ h4 {
 .page-hero--photo {
   position: relative;
   overflow: hidden;
-  min-height: 250px;
+  min-height: 275px;
 }
 
 .page-hero__photo {
