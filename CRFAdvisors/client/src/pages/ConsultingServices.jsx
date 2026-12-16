@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
+import ServiceCard from '../components/ServiceCard'
 import { ROUTES_META } from '../seo/routesMeta'
 import PageHero from '../components/PageHero'
 import CTABanner from '../components/CTABanner'
@@ -33,13 +34,7 @@ export default function ConsultingServices() {
           </p>
           <div className="services-grid">
             {SERVICES.map(({ id, slug, name, summary }) => (
-              <article key={id} className="card service-card">
-                <h3>{name}</h3>
-                <p>{summary}</p>
-                <Link className="text-link" to={`/consulting-services/${slug}`}>
-                  Learn more &rarr;
-                </Link>
-              </article>
+              <ServiceCard key={id} slug={slug} name={name} summary={summary} />
             ))}
           </div>
         </div>

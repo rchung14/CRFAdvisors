@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
 import { ROUTES_META } from '../seo/routesMeta'
 import Button from '../components/Button'
+import ServiceCard from '../components/ServiceCard'
 import CTABanner from '../components/CTABanner'
 import { SERVICES, APPROACH, PROCESS_STEPS } from '../data/services'
 import { CLIENT_GROUPS, CLIENT_COUNT } from '../data/clients'
@@ -78,13 +79,7 @@ export default function Home() {
           </p>
           <div className="services-grid">
             {SERVICES.map(({ id, slug, name, summary }) => (
-              <article key={id} className="card service-card">
-                <h3>{name}</h3>
-                <p>{summary}</p>
-                <Link className="text-link" to={`/consulting-services/${slug}`}>
-                  Learn more &rarr;
-                </Link>
-              </article>
+              <ServiceCard key={id} slug={slug} name={name} summary={summary} />
             ))}
           </div>
           <p className="services-note">
