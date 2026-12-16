@@ -189,53 +189,17 @@
   margin-top: 4px;
 }
 
-/* ---------- Methodology timeline ---------- */
+/* ---------- Methodology steps ---------- */
 .timeline {
   margin-top: var(--sp-4);
   display: flex;
   flex-direction: column;
+  gap: var(--sp-3);
 }
 
 .timeline__step {
-  position: relative;
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  gap: var(--sp-3);
-  padding-bottom: var(--sp-4);
-}
-
-.timeline__step:last-child {
-  padding-bottom: 0;
-}
-
-/* connector line */
-.timeline__step:not(:last-child)::before {
-  content: '';
-  position: absolute;
-  left: 23px;
-  top: 48px;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(var(--blue-mid), rgba(33, 108, 196, 0.15));
-}
-
-.timeline__num {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background-color: var(--navy);
-  color: var(--white);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 700;
-  box-shadow: 0 0 0 4px rgba(26, 68, 128, 0.1);
-}
-
-.timeline__body {
-  padding-top: 10px;
+  padding-left: var(--sp-3);
+  border-left: 3px solid var(--blue-mid);
 }
 
 .timeline__title {

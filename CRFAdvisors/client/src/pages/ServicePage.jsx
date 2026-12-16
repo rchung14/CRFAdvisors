@@ -37,22 +37,17 @@ function SectionList({ items }) {
   )
 }
 
-// Numbered methodology steps as a vertical timeline.
+// Methodology steps, in order, each marked by a left rule.
 function Timeline({ items }) {
   return (
     <ol className="timeline">
-      {items.map((item, i) => {
+      {items.map((item) => {
         const term = typeof item === 'string' ? null : item.term
         const desc = typeof item === 'string' ? item : item.desc
         return (
           <li key={term || desc} className="timeline__step">
-            <span className="timeline__num" aria-hidden="true">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <div className="timeline__body">
-              {term && <h3 className="timeline__title">{term}</h3>}
-              <p className="timeline__desc">{desc}</p>
-            </div>
+            {term && <h3 className="timeline__title">{term}</h3>}
+            <p className="timeline__desc">{desc}</p>
           </li>
         )
       })}
