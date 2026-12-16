@@ -27,6 +27,9 @@ function App() {
   return (
     <>
       <ScrollToTop />
+      <a className="skip-link" href="#main">
+        Skip to main content
+      </a>
       <Navbar />
       <ErrorBoundary>
         <Suspense fallback={null}>

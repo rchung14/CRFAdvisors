@@ -5,8 +5,7 @@ import { ROUTES_META } from '../seo/routesMeta'
 import PageHero from '../components/PageHero'
 import CTABanner from '../components/CTABanner'
 import { TEAM } from '../data/team'
-import heroImg from '../assets/page-about.webp'
-import heroImgAvif from '../assets/page-about.avif'
+import { photo } from '../data/photos'
 import '../styles/About.css'
 
 const DIFFERENTIATORS = [
@@ -44,15 +43,16 @@ function TeamMember({ name, title, bio }) {
 
 export default function About() {
   return (
-    <main className="page">
+    <main id="main" tabIndex={-1} className="page">
       <Seo {...ROUTES_META['/about']} />
 
       <PageHero
         title="About CRF Advisors, Inc."
         breadcrumb="About Us"
-        image={heroImg}
-        imageAvif={heroImgAvif}
-        imageAlt="CRF Advisors team meeting in a boardroom"
+        photo={photo('page-about')}
+        focus="center 57%"
+        tall
+        imageAlt="Professionals meeting around a conference table"
       />
 
       {/* Firm overview */}

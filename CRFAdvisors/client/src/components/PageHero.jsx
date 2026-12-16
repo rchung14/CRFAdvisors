@@ -1,21 +1,23 @@
 import { Link } from 'react-router-dom'
+import { HERO_SIZES } from '../data/photos'
 
 /**
  * Interior-page hero: blue gradient by default, or a dark photo with a navy
- * overlay when `image` is provided. Breadcrumb + white Playfair H1.
+ * overlay when `photo` (from data/photos.js) is provided. Breadcrumb + white Playfair H1.
  * Pass `parent={{ label, to }}` for an intermediate breadcrumb crumb.
  */
-export default function PageHero({ title, breadcrumb, subtext, parent, image, imageAvif, imageAlt }) {
+export default function PageHero({ title, breadcrumb, subtext, parent, photo, imageAlt, focus, tall }) {
   return (
-    <section className={`page-hero${image ? ' page-hero--photo' : ''}`}>
-      {image && (
+    <section className={`page-hero${photo ? ' page-hero--photo' : ''}${tall ? ' page-hero--tall' : ''}`}>
+      {photo && (
         <>
           <picture>
-            {imageAvif && <source srcSet={imageAvif} type="image/avif" />}
-            <source srcSet={image} type="image/webp" />
+            <source srcSet={photo.avifSrcset} sizes={HERO_SIZES.full} type="image/avif" />
+            <source srcSet={photo.webpSrcset} sizes={HERO_SIZES.full} type="image/webp" />
             <img
               className="page-hero__photo"
-              src={image}
+              style={focus ? { objectPosition: focus } : undefined}
+              src={photo.webp}
               alt={imageAlt || ''}
               aria-hidden={!imageAlt}
               fetchPriority="high"

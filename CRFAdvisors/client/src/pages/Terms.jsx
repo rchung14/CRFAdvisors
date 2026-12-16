@@ -6,14 +6,14 @@ import '../styles/Legal.css'
 
 export default function Terms() {
   return (
-    <main className="page">
+    <main id="main" tabIndex={-1} className="page">
       <Seo {...ROUTES_META['/terms']} />
 
       <PageHero title="Terms of Service" breadcrumb="Terms of Service" />
 
       <section className="section">
         <div className="container legal">
-          <p className="legal__updated">Last updated: June 12, 2026</p>
+          <p className="legal__updated">Last updated: December 15, 2026</p>
 
           <p>
             These Terms of Service ("Terms") govern your use of the CRF
@@ -38,6 +38,18 @@ export default function Terms() {
             created by visiting this website or submitting an inquiry. Any
             engagement of CRF Advisors is governed by a separate written
             agreement.
+          </p>
+
+          <h2>Accuracy of Information</h2>
+          <p>
+            We aim to keep the information on this website accurate and current,
+            but it may not reflect the latest developments in accounting
+            standards or regulatory guidance and may change without notice.
+            Descriptions of our services, experience, and past engagements are
+            general in nature and are not a promise or guarantee of any
+            particular result, examination outcome, or regulatory finding.
+            Client names are listed for identification only and do not imply
+            endorsement.
           </p>
 
           <h2>Intellectual Property</h2>

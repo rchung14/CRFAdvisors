@@ -109,6 +109,36 @@ img {
   display: block;
 }
 
+/* ---------- Keyboard accessibility ---------- */
+/* Visible focus ring for keyboard users (mouse clicks don't trigger it). */
+:focus-visible {
+  outline: 3px solid var(--blue-light);
+  outline-offset: 2px;
+}
+
+/* Skip link: hidden until focused with Tab, then jumps past the nav. */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background-color: var(--white);
+  color: var(--navy-dark);
+  font-weight: 700;
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}
+
 a {
   color: var(--blue-mid);
   text-decoration: none;
@@ -298,6 +328,11 @@ h4 {
   min-height: 240px;
 }
 
+/* Taller banner so more of the photo shows (About, Clients). */
+.page-hero--tall {
+  min-height: 300px;
+}
+
 .page-hero__photo {
   position: absolute;
   inset: 0;
@@ -451,6 +486,10 @@ h4 {
   .page-hero {
     min-height: 140px;
     padding: var(--sp-4) 0;
+  }
+
+  .page-hero--tall {
+    min-height: 220px;
   }
 
   .cta-banner {

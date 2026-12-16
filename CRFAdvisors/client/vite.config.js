@@ -23,7 +23,7 @@ export default defineConfig(({ isSsrBuild }) => ({
             // React libs change rarely; a separate chunk + immutable caching
             // means app updates don't re-download the framework.
             manualChunks: {
-              vendor: ['react', 'react-dom', 'react-router-dom'],
+              vendor: ['react', 'react-dom', 'react-dom/client', 'react-router-dom'],
             },
           },
     },

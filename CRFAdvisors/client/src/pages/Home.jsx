@@ -6,24 +6,26 @@ import ServiceCard from '../components/ServiceCard'
 import CTABanner from '../components/CTABanner'
 import { SERVICES, APPROACH, PROCESS_STEPS } from '../data/services'
 import { CLIENT_GROUPS, CLIENT_COUNT } from '../data/clients'
-import heroPhoto from '../assets/page-about.webp'
-import heroPhotoAvif from '../assets/page-about.avif'
+import { photo, HERO_SIZES } from '../data/photos'
 import '../styles/Home.css'
+
+const HERO_PHOTO = photo('page-about')
 
 export default function Home() {
   // First 12 institutions (across states) for the homepage trust-bar pills.
   const featuredClients = CLIENT_GROUPS.flatMap((g) => g.clients).slice(0, 12)
   return (
-    <main className="page">
+    <main id="main" tabIndex={-1} className="page">
       <Seo {...ROUTES_META['/']} />
 
       {/* Hero: navy copy panel (angled edge) over a full-color photo */}
       <section className="hero">
         <picture className="hero__media">
-          <source srcSet={heroPhotoAvif} type="image/avif" />
+          <source srcSet={HERO_PHOTO.avifSrcset} sizes={HERO_SIZES.split} type="image/avif" />
+          <source srcSet={HERO_PHOTO.webpSrcset} sizes={HERO_SIZES.split} type="image/webp" />
           <img
             className="hero__photo"
-            src={heroPhoto}
+            src={HERO_PHOTO.webp}
             width="1600"
             height="1061"
             fetchPriority="high"

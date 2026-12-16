@@ -2,19 +2,14 @@
 // routesMeta.js (loaded on every route for <head> management and prerender)
 // doesn't drag the long-form page content into the shared bundle.
 //
-// bannerAvif is included here (not just in servicePages.js) so routesMeta.js
-// can preload each service page's hero image without importing that file.
-import bannerLoanReviewAvif from '../assets/svc-loan-review.avif'
-import bannerDueDiligenceAvif from '../assets/svc-due-diligence.avif'
-import bannerStressTestingAvif from '../assets/svc-stress-testing.avif'
-import bannerAclReviewAvif from '../assets/svc-acl-review.avif'
-import bannerCeclAvif from '../assets/svc-cecl.avif'
-import bannerTrainingAvif from '../assets/svc-training.avif'
+// photoName (see data/photos.js) lives here, not in servicePages.js, so
+// routesMeta.js can preload each service page's hero image without importing
+// the long-form content.
 
 export const SERVICE_PAGE_META_LIST = [
   {
     slug: 'loan-review',
-    bannerAvif: bannerLoanReviewAvif,
+    photoName: 'svc-loan-review',
     eyebrow: 'Loan Review',
     breadcrumb: 'Independent Loan Review',
     h1: 'Independent Loan Review for Banks and Financial Institutions',
@@ -31,7 +26,7 @@ export const SERVICE_PAGE_META_LIST = [
   },
   {
     slug: 'due-diligence',
-    bannerAvif: bannerDueDiligenceAvif,
+    photoName: 'svc-due-diligence',
     eyebrow: 'Due Diligence',
     breadcrumb: 'Credit Due Diligence',
     h1: 'Credit Due Diligence for Mergers, Acquisitions, and Portfolio Transactions',
@@ -48,7 +43,7 @@ export const SERVICE_PAGE_META_LIST = [
   },
   {
     slug: 'stress-testing',
-    bannerAvif: bannerStressTestingAvif,
+    photoName: 'svc-stress-testing',
     eyebrow: 'Portfolio Stress Testing',
     breadcrumb: 'Portfolio Stress Testing',
     h1: 'Loan Portfolio Stress Testing for Regulatory Compliance and Capital Planning',
@@ -64,7 +59,7 @@ export const SERVICE_PAGE_META_LIST = [
   },
   {
     slug: 'cecl-acl-review',
-    bannerAvif: bannerAclReviewAvif,
+    photoName: 'svc-acl-review',
     eyebrow: 'CECL Methodology & ACL Review',
     breadcrumb: 'CECL Methodology & ACL Review',
     h1: 'Independent CECL Methodology and ACL Review',
@@ -81,7 +76,7 @@ export const SERVICE_PAGE_META_LIST = [
   },
   {
     slug: 'cecl',
-    bannerAvif: bannerCeclAvif,
+    photoName: 'svc-cecl',
     eyebrow: 'CECL Implementation & Modeling',
     breadcrumb: 'CECL Implementation & Modeling',
     h1: 'CECL Implementation and Modeling for Financial Institutions',
@@ -98,7 +93,7 @@ export const SERVICE_PAGE_META_LIST = [
   },
   {
     slug: 'training',
-    bannerAvif: bannerTrainingAvif,
+    photoName: 'svc-training',
     eyebrow: 'Training',
     breadcrumb: 'Credit Risk Training',
     h1: 'Credit Risk Management Training for Financial Institution Staff',
