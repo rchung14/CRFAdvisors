@@ -357,10 +357,25 @@
   font-size: 18px;
 }
 
+.approach__item--step {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: var(--sp-2);
+  padding-left: 0;
+  border-left: none;
+}
+
 .approach__step {
-  color: #a9cbf5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--white);
+  color: var(--navy);
+  font-size: 14px;
   font-weight: 700;
-  margin-right: 2px;
 }
 
 .approach__item p {
