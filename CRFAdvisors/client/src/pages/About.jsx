@@ -50,7 +50,7 @@ export default function About() {
         title="About CRF Advisors, Inc."
         breadcrumb="About Us"
         photo={photo('page-about')}
-        imageAlt="CRF Advisors team meeting in a boardroom"
+        imageAlt="Professionals meeting around a conference table"
       />
 
       {/* Firm overview */}
