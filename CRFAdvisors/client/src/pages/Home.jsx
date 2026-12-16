@@ -4,6 +4,7 @@ import { ROUTES_META } from '../seo/routesMeta'
 import Button from '../components/Button'
 import ServiceCard from '../components/ServiceCard'
 import CTABanner from '../components/CTABanner'
+import RegulatoryUpdates from '../components/RegulatoryUpdates'
 import { SERVICES, APPROACH, PROCESS_STEPS } from '../data/services'
 import { CLIENT_GROUPS, CLIENT_COUNT } from '../data/clients'
 import { photo, HERO_SIZES } from '../data/photos'
@@ -181,6 +182,8 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <RegulatoryUpdates />
 
       <CTABanner
         heading="Ready to strengthen your credit oversight?"
