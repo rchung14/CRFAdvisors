@@ -4,7 +4,8 @@ import { ROUTES_META } from '../seo/routesMeta'
 import Button from '../components/Button'
 import ServiceCard from '../components/ServiceCard'
 import CTABanner from '../components/CTABanner'
-import { SERVICES, APPROACH, PROCESS_STEPS } from '../data/services'
+import RegulatoryUpdates from '../components/RegulatoryUpdates'
+import { SERVICES, PROCESS_STEPS } from '../data/services'
 import { CLIENT_GROUPS, CLIENT_COUNT } from '../data/clients'
 import { photo, HERO_SIZES } from '../data/photos'
 import '../styles/Home.css'
@@ -96,7 +97,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Approach: points on the left, Ted's quote card on the right */}
+      {/* Approach + process: how an engagement runs, with Ted's quote card on the right */}
       <section className="approach">
         <div className="container approach__layout">
           <div className="approach__main">
@@ -104,16 +105,24 @@ export default function Home() {
             <h2 className="approach__heading">
               Objective Insight, Consistent Methodology
             </h2>
-            <div className="approach__grid">
-              {APPROACH.map(({ title, body }) => (
-                <div key={title} className="approach__item">
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </div>
+            <p className="approach__intro">
+              Every engagement follows the same independent process, so findings
+              are consistent, well documented, and ready for your board and
+              examiners.
+            </p>
+            <ol className="approach__grid approach__grid--steps">
+              {PROCESS_STEPS.map(({ title, body }, i) => (
+                <li key={title} className="approach__item approach__item--step">
+                  <span className="approach__step" aria-hidden="true">{i + 1}</span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ol>
             <Link className="approach__link" to="/consulting-services">
-              Learn more about our approach &rarr;
+              Learn more about how we work &rarr;
             </Link>
           </div>
 
@@ -140,25 +149,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Process snapshot */}
-      <section className="section section--off-white">
-        <div className="container">
-          <p className="eyebrow">Process</p>
-          <h2>Our Loan Review Process</h2>
-          <ol className="process">
-            {PROCESS_STEPS.map(({ title, body }, i) => (
-              <li key={title} className="process__step">
-                <span className="process__number" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <h3 className="process__title">{title}</h3>
-                <p className="process__body">{body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       {/* Client trust bar */}
       <section className="section trust">
         <div className="container">
@@ -181,6 +171,8 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <RegulatoryUpdates />
 
       <CTABanner
         heading="Ready to strengthen your credit oversight?"

@@ -1,0 +1,25 @@
+# Rebuilds the site once a day so the homepage "Regulatory Updates" section
+# picks up new headlines (fetched at build time by
+# CRFAdvisors/client/scripts/fetch-news.mjs).
+#
+# Setup (one time): in Vercel → Project → Settings → Git → Deploy Hooks,
+# create a hook for the `main` branch, then add its URL in GitHub →
+# Settings → Secrets and variables → Actions as VERCEL_DEPLOY_HOOK_URL.
+# Without the secret this job does nothing.
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: '0 11 * * *' # 6 AM Eastern (11:00 UTC)
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "VERCEL_DEPLOY_HOOK_URL not set; skipping"; exit 0; fi
+          curl -fsS -X POST "$HOOK"
