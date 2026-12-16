@@ -335,6 +335,18 @@
   margin-top: var(--sp-4);
 }
 
+.approach__intro {
+  margin-top: var(--sp-2);
+  max-width: 560px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.approach__grid--steps {
+  list-style: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4) var(--sp-4);
+}
+
 .approach__item {
   padding-left: var(--sp-2);
   border-left: 2px solid rgba(255, 255, 255, 0.35);
