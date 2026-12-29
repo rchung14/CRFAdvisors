@@ -60,11 +60,11 @@ export default function Home() {
               </div>
               <div className="hero__stat">
                 <dt className="hero__stat-label">Portfolios reviewed</dt>
-                <dd className="hero__stat-value">$40M&ndash;$5B</dd>
+                <dd className="hero__stat-value">$10M&ndash;$15B</dd>
               </div>
               <div className="hero__stat">
                 <dt className="hero__stat-label">Years in banking</dt>
-                <dd className="hero__stat-value">25+</dd>
+                <dd className="hero__stat-value">50+</dd>
               </div>
             </dl>
           </div>
