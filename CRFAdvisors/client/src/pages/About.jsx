@@ -5,14 +5,15 @@ import { ROUTES_META } from '../seo/routesMeta'
 import PageHero from '../components/PageHero'
 import CTABanner from '../components/CTABanner'
 import { TEAM } from '../data/team'
+import { COMBINED_YEARS } from '../data/stats'
 import { photo } from '../data/photos'
 import '../styles/About.css'
 
 const DIFFERENTIATORS = [
   {
     icon: Award,
-    title: '25+ Years of Tri-State Experience',
-    body: '25+ years serving community banks, savings institutions, and credit unions across Pennsylvania, New Jersey, Delaware, and Maryland.',
+    title: `${COMBINED_YEARS} Years of Combined Experience`,
+    body: `Our team brings ${COMBINED_YEARS} years of combined banking experience to community banks, savings institutions, and credit unions across Pennsylvania, New Jersey, Delaware, and Maryland.`,
   },
   {
     icon: Users,
@@ -75,8 +76,8 @@ export default function About() {
               <a href="https://www.ffiec.gov" target="_blank" rel="noopener noreferrer">
                 FFIEC
               </a>{' '}
-              Interagency policy, and the valuation and accounting of impaired
-              loans, TDRs, and OREO. We also provide assistance with preparation
+              Interagency policy, the valuation of individually evaluated loans,
+              accounting for loan modifications, and OREO. We also provide assistance with preparation
               and review of 10-K and 10-Q financial statements and disclosures in
               compliance with GAAP and SEC regulation.
             </p>

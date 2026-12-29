@@ -198,3 +198,16 @@
     width: 100%;
   }
 }
+
+.contact-pending {
+  font-size: 14px;
+  color: var(--gray-dark);
+}
+
+/* Stays in the DOM (so screen readers announce it when it fills in) but
+   takes no space while empty (the negative margin cancels the form's gap). */
+.contact-pending:empty {
+  margin: calc(-1 * var(--sp-3)) 0 0;
+  height: 0;
+  overflow: hidden;
+}

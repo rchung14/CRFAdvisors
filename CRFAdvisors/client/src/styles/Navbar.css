@@ -69,7 +69,7 @@
   background: none;
   border: none;
   color: var(--white);
-  padding: 8px;
+  padding: 10px; /* 24px icon + 20px = 44x44 touch target */
   line-height: 0;
 }
 

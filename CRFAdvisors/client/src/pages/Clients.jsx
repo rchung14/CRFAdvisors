@@ -4,6 +4,7 @@ import { ROUTES_META } from '../seo/routesMeta'
 import PageHero from '../components/PageHero'
 import CTABanner from '../components/CTABanner'
 import { CLIENT_GROUPS, CLIENT_COUNT } from '../data/clients'
+import { COMBINED_YEARS } from '../data/stats'
 // import { ENGAGEMENTS } from '../data/engagements' // re-enable with the engagement summaries section below
 import { photo } from '../data/photos'
 import '../styles/Clients.css'
@@ -16,7 +17,7 @@ export default function Clients() {
       <PageHero
         title="Current and Previous Clients"
         breadcrumb="Clients"
-        subtext="50+ years of independent credit review engagements with community banks, savings institutions, and credit unions."
+        subtext={`Independent credit review for community banks, savings institutions, and credit unions, backed by ${COMBINED_YEARS} years of combined banking experience.`}
         photo={photo('page-clients')}
         focus="center 32%"
         imageAlt="Advisory meeting between a CRF Advisors consultant and a client institution"

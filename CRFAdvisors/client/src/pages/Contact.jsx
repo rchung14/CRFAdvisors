@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { MapPin, Phone, Mail, Clock } from 'lucide-react'
 import Seo from '../components/Seo'
@@ -19,6 +19,11 @@ const SERVICE_OPTIONS = [
 ]
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+// The API host sleeps when idle and can take ~20s+ to wake. Show a
+// reassurance after SLOW_MS and give up waiting after TIMEOUT_MS.
+const SLOW_MS = 5000
+const TIMEOUT_MS = 60000
 
 const INITIAL_FORM = {
   name: '',
@@ -57,8 +62,18 @@ function validate(form) {
 export default function Contact() {
   const [form, setForm] = useState(INITIAL_FORM)
   const [errors, setErrors] = useState({})
-  const [status, setStatus] = useState(null) // 'sending' | 'sent' | 'error'
+  // 'sending' | 'sent' | 'error' | 'timeout'
+  const [status, setStatus] = useState(null)
+  const [slow, setSlow] = useState(false)
+  const woken = useRef(false)
   const navigate = useNavigate()
+
+  // On first focus inside the form, wake the API so it's ready by submit.
+  const wakeServer = () => {
+    if (woken.current) return
+    woken.current = true
+    fetch(`${API_URL}/api/health`, { cache: 'no-store' }).catch(() => {})
+  }
 
   // After a successful send, give the visitor a moment to read the
   // confirmation, then return them to the homepage.
@@ -83,11 +98,16 @@ export default function Contact() {
     }
 
     setStatus('sending')
+    setSlow(false)
+    const slowTimer = setTimeout(() => setSlow(true), SLOW_MS)
+    const controller = new AbortController()
+    const abortTimer = setTimeout(() => controller.abort(), TIMEOUT_MS)
     try {
       const response = await fetch(`${API_URL}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
+        signal: controller.signal,
       })
       if (response.ok) {
         setStatus('sent')
@@ -95,8 +115,14 @@ export default function Contact() {
       } else {
         setStatus('error')
       }
-    } catch {
-      setStatus('error')
+    } catch (err) {
+      // A timed-out request may still have been delivered; the form keeps
+      // the typed message either way.
+      setStatus(err?.name === 'AbortError' ? 'timeout' : 'error')
+    } finally {
+      clearTimeout(slowTimer)
+      clearTimeout(abortTimer)
+      setSlow(false)
     }
   }
 
@@ -140,7 +166,12 @@ export default function Contact() {
                 within 1 business day. Taking you back to the homepage&hellip;
               </p>
             ) : (
-              <form className="contact-form" onSubmit={handleSubmit} noValidate>
+              <form
+                className="contact-form"
+                onSubmit={handleSubmit}
+                onFocus={wakeServer}
+                noValidate
+              >
                 <div className="form-field">
                   <label htmlFor="name">Name *</label>
                   <input
@@ -270,10 +301,21 @@ export default function Contact() {
                   </button>
                 </div>
 
-                {status === 'error' && (
+                <p className="contact-pending" role="status">
+                  {status === 'sending' && slow
+                    ? 'Still sending, this can take up to a minute.'
+                    : ''}
+                </p>
+
+                {(status === 'error' || status === 'timeout') && (
                   <p className="contact-error" role="alert">
-                    Something went wrong sending your message. Please try again
-                    later or email us directly.
+                    {status === 'timeout'
+                      ? 'We couldn’t confirm that your message was delivered. '
+                      : 'Something went wrong sending your message. '}
+                    Your message is still in the form. You can try again, or
+                    reach us directly at{' '}
+                    <a href={CONTACT.phoneHref}>{CONTACT.phone}</a> or{' '}
+                    <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
                   </p>
                 )}
               </form>

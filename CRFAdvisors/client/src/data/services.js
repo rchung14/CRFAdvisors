@@ -104,15 +104,15 @@ export const SERVICES = [
     name: 'Training',
     icon: GraduationCap,
     summary:
-      'Credit risk management training for bank staff covering CECL preparation, ACL methodology, TDR identification, impaired loan valuation, and credit analysis.',
+      'Credit risk management training for bank staff covering CECL preparation, ACL methodology, loan modifications, individually evaluated loans, and credit analysis.',
     h2: 'Credit Risk Management Training for Financial Institution Staff',
     paragraphs: [
-      'CRF Advisors trains credit department, loan review, and finance staff on the frameworks examiners and auditors expect institutions to master: CECL preparation and modeling under ASC 326, identification and impairment valuation of Troubled Debt Restructured (TDR) loans, and day-to-day credit analysis and monitoring.',
+      'CRF Advisors trains credit department, loan review, and finance staff on the frameworks examiners and auditors expect institutions to master: CECL preparation and modeling under ASC 326, valuation of individually evaluated loans, modifications to borrowers experiencing financial difficulty, and day-to-day credit analysis and monitoring.',
       'Sessions are built around your institution’s own policies, portfolio, and loss history, so staff leave with procedures they can apply immediately rather than generic coursework.',
     ],
     bullets: [
       'CECL preparation, data requirements, and modeling',
-      'TDR identification and impaired loan valuation',
+      'Loan modifications and individually evaluated loan valuation',
       'Credit analysis: DSCR, LTV, and financial statement analysis',
     ],
   },

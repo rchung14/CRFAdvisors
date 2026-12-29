@@ -18,6 +18,8 @@ export default function PageHero({ title, breadcrumb, subtext, parent, photo, im
               className="page-hero__photo"
               style={focus ? { objectPosition: focus } : undefined}
               src={photo.webp}
+              width={photo.width}
+              height={photo.height}
               alt={imageAlt || ''}
               aria-hidden={!imageAlt}
               fetchPriority="high"

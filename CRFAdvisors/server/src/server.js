@@ -55,6 +55,12 @@ app.get('/', (req, res) => {
   res.send('Ping successful - CRF Advisors backend is running');
 });
 
+// Lightweight wake-up target: the contact form pings this when a visitor
+// starts typing, so an idle Render instance is awake before they submit.
+app.get('/api/health', (req, res) => {
+  res.set('Cache-Control', 'no-store').json({ ok: true });
+});
+
 app.use(contactRoutes);
 
 // Generic error handler — never leak internals

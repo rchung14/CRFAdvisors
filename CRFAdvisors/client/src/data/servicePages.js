@@ -26,7 +26,7 @@ const SERVICE_PAGE_CONTENT = [
       {
         heading: 'Why Independent Loan Review Matters',
         paragraphs: [
-          'Federal banking regulators expect every institution to maintain an effective loan review system that operates independently of loan administration. The Interagency Policy Statement on the Allowance for Credit Losses, the OCC’s Loan Portfolio Management Handbook, and the FDIC’s Risk Management Manual all reinforce that loan review independence is a foundational element of safe and sound credit risk management.',
+          'Federal banking regulators expect every institution to maintain an effective credit risk review system that operates independently of the lending function. The 2020 Interagency Guidance on Credit Risk Review Systems sets out those expectations, including reviewer independence and qualifications, review scope and frequency, and reporting to the board, and replaced the loan review attachment to the 2006 allowance policy statement. The OCC’s Comptroller’s Handbook and the FDIC’s Risk Management Manual reinforce that loan review independence is a foundational element of safe and sound credit risk management.',
           'For most community banks, building and staffing a fully independent internal loan review function is impractical. Engaging an external loan review firm satisfies the independence requirement, brings cross-institutional perspective, and concentrates senior credit expertise on the engagement without the overhead of full-time staff.',
         ],
         items: [
@@ -62,7 +62,7 @@ const SERVICE_PAGE_CONTENT = [
           'Current collateral value review against outstanding exposure',
           'Review of correspondence and credit file documentation',
           'Inquiry of lending personnel on relationship status and strategy',
-          'Identification of Troubled Debt Restructured (TDR) loans and review of their impairment valuation',
+          'Identification of modifications to borrowers experiencing financial difficulty, and review of the valuation of individually evaluated loans',
         ],
       },
       {
@@ -422,17 +422,17 @@ const SERVICE_PAGE_CONTENT = [
     icon: GraduationCap,
     bannerAlt: 'Training room prepared for a credit risk management session, with financial charts on screen and materials at each seat',
     intro: [
-      'CRF Advisors provides credit risk management training for the credit, loan review, finance, and audit staff of banks, credit unions, non-profit organizations, and financial services companies. Curriculum spans the full allowance and credit analysis framework — impaired loan valuation, CECL preparation and modeling, Troubled Debt Restructured (TDR) loans, and day-to-day credit analysis and monitoring — taught by the same senior credit professionals who perform our loan review and allowance engagements.',
+      'CRF Advisors provides credit risk management training for the credit, loan review, finance, and audit staff of banks, credit unions, non-profit organizations, and financial services companies. Curriculum spans the full allowance and credit analysis framework — valuation of individually evaluated loans, CECL preparation and modeling, modifications to borrowers experiencing financial difficulty, and day-to-day credit analysis and monitoring — taught by the same senior credit professionals who perform our loan review and allowance engagements.',
     ],
     sections: [
       {
-        heading: 'Impaired Loan Valuation',
+        heading: 'Individually Evaluated Loan Valuation',
         paragraphs: [
-          'Once a loan is identified as impaired, measurement drives the reserve. Training covers each valuation method and when it applies:',
+          'Under CECL, a loan that no longer shares risk characteristics with its pool, often a collateral-dependent loan, is evaluated individually, and that measurement drives its reserve. Training covers each valuation method and when it applies:',
         ],
         items: [
           { term: 'Collateral valuation methods', desc: 'Appraisal review, discounting to disposition value, and costs to sell for collateral-dependent loans.' },
-          { term: 'Present value of future cash flows', desc: 'Building restructured payment expectations and discounting at the loan’s effective rate.' },
+          { term: 'Present value of future cash flows', desc: 'Building expected payment streams and discounting at the loan’s effective interest rate.' },
           { term: 'Loan pricing method', desc: 'Observable market price measurement where an active market for the loan exists.' },
         ],
       },
@@ -443,9 +443,9 @@ const SERVICE_PAGE_CONTENT = [
         ],
       },
       {
-        heading: 'Troubled Debt Restructured (TDR) Loans',
+        heading: 'Modifications to Borrowers Experiencing Financial Difficulty',
         paragraphs: [
-          'Modified loans remain a recurring examination focus. Training covers the identification of Troubled Debt Restructured (TDR) loans — borrower financial difficulty plus a concession the institution would not otherwise grant — and the impairment valuation that follows designation, including post-ASU 2022-02 loan modification disclosures for CECL adopters.',
+          'Modified loans remain a recurring examination focus. For CECL adopters, ASU 2022-02 eliminated Troubled Debt Restructuring (TDR) recognition and measurement and replaced it with disclosure of modifications made to borrowers experiencing financial difficulty. Training covers how to identify these modifications, how they are reflected in the allowance, and the related disclosure requirements, with the legacy TDR framework as background for staff who still see it in older credit files.',
         ],
       },
       {
@@ -502,24 +502,25 @@ export const WHY_CRF = [
 // These are authority signals; links open in a new tab with rel="noopener
 // noreferrer" and intentionally NO rel="nofollow" (editorial citations).
 //
-// NOTE: to avoid linking deep URLs that may 404, entries marked `verify: true`
-// currently point at the authoritative domain/section root. Replace with the
-// exact document URL once confirmed.
-// TODO: verify exact URLs for all entries marked `verify: true`.
+// Entries marked `verify: true` still point at an agency homepage: the exact
+// document URL couldn't be confirmed because fdic.gov, fasb.org and ffiec.gov
+// block automated checks. Replace only after opening the document by hand.
+// Deep links last confirmed Dec 29, 2026.
 export const SERVICE_SOURCES = {
   'loan-review': [
+    { label: 'Interagency Guidance on Credit Risk Review Systems (2020)', url: 'https://occ.gov/news-issuances/bulletins/2020/bulletin-2020-50.html', verify: false },
     { label: 'FDIC — Risk Management Manual of Examination Policies', url: 'https://www.fdic.gov', verify: true },
-    { label: 'OCC — Comptroller’s Handbook: Loan Portfolio Management', url: 'https://www.occ.gov', verify: true },
+    { label: 'OCC — Comptroller’s Handbook: Lending and Loan Portfolio Risk Management', url: 'https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/lending-loan-portfolio-risk-management/index-lending-loan-portfolio.html', verify: false },
     { label: 'FFIEC — Federal Financial Institutions Examination Council', url: 'https://www.ffiec.gov', verify: false },
   ],
   'due-diligence': [
     { label: 'FDIC — Bank mergers and applications', url: 'https://www.fdic.gov', verify: true },
-    { label: 'OCC — Business combinations and licensing', url: 'https://www.occ.gov', verify: true },
+    { label: 'OCC — Comptroller’s Licensing Manual: Business Combinations', url: 'https://www.occ.gov/publications-and-resources/publications/comptrollers-licensing-manual/files/licensing-booklet-business-combinations.html', verify: false },
     { label: 'FASB — ASC 805 Business Combinations and ASC 326', url: 'https://www.fasb.org', verify: true },
   ],
   'stress-testing': [
-    { label: 'Federal Reserve — Supervision & Regulation (stress testing, DFAST/CCAR)', url: 'https://www.federalreserve.gov/supervisionreg.htm', verify: true },
-    { label: 'Interagency Guidance on CRE Concentration Risk Management', url: 'https://www.ffiec.gov', verify: true },
+    { label: 'Federal Reserve — Stress Tests (DFAST/CCAR)', url: 'https://www.federalreserve.gov/supervisionreg/stress-tests-capital-planning.htm', verify: false },
+    { label: 'Interagency Guidance on CRE Concentration Risk Management (2006)', url: 'https://www.occ.gov/news-issuances/bulletins/2006/bulletin-2006-46.html', verify: false },
     { label: 'FDIC — Supervisory guidance and resources', url: 'https://www.fdic.gov', verify: false },
   ],
   'cecl': [
@@ -528,15 +529,15 @@ export const SERVICE_SOURCES = {
     { label: 'FFIEC — Interagency CECL resources', url: 'https://www.ffiec.gov', verify: true },
   ],
   'cecl-acl-review': [
-    { label: 'Interagency Policy Statement on Allowances for Credit Losses (2020)', url: 'https://www.ffiec.gov', verify: true },
+    { label: 'Interagency Policy Statement on Allowances for Credit Losses (2020)', url: 'https://www.federalreserve.gov/supervisionreg/srletters/sr2012.htm', verify: false },
     { label: 'FASB — ASU 2016-13 Financial Instruments — Credit Losses (Topic 326)', url: 'https://www.fasb.org', verify: true },
     { label: 'FASB — ASU 2022-02 TDRs and Vintage Disclosures', url: 'https://www.fasb.org', verify: true },
   ],
   'training': [
-    { label: 'Interagency Policy Statement on Allowances for Credit Losses (2020)', url: 'https://www.ffiec.gov', verify: true },
+    { label: 'Interagency Policy Statement on Allowances for Credit Losses (2020)', url: 'https://www.federalreserve.gov/supervisionreg/srletters/sr2012.htm', verify: false },
     { label: 'FASB — Accounting Standards Updates including ASC 326 (CECL)', url: 'https://www.fasb.org/page/PageContent?pageId=/standards/accounting-standards-updates.html', verify: false },
-    { label: 'OCC — Comptroller’s Handbook: Loan Portfolio Management', url: 'https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/loan-portfolio-management/pub-ch-loan-portfolio-mgmt.pdf', verify: false },
-    { label: 'Federal Reserve — SR 11-7: Guidance on Model Risk Management', url: 'https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm', verify: false },
+    { label: 'OCC — Comptroller’s Handbook: Lending and Loan Portfolio Risk Management', url: 'https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/lending-loan-portfolio-risk-management/index-lending-loan-portfolio.html', verify: false },
+    { label: 'Federal Reserve — SR 11-7: Guidance on Model Risk Management', url: 'https://www.federalreserve.gov/boarddocs/srletters/2011/sr1107.htm', verify: false },
   ],
 }
 

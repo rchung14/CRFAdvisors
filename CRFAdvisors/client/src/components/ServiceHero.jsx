@@ -16,6 +16,8 @@ export default function ServiceHero({ eyebrow, title, subtext, breadcrumb, photo
         <img
           className="service-hero__photo"
           src={photo.webp}
+          width={photo.width}
+          height={photo.height}
           alt={imageAlt || ''}
           fetchPriority="high"
           loading="eager"

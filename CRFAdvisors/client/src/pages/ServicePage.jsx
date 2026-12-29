@@ -10,7 +10,7 @@ import CTABanner from '../components/CTABanner'
 import FaqAccordion from '../components/FaqAccordion'
 import { SERVICE_PAGE_BY_SLUG, WHY_CRF, SERVICE_SOURCES } from '../data/servicePages'
 import { SERVICES } from '../data/services'
-import { CLIENT_COUNT } from '../data/clients'
+import { STAT_ITEMS } from '../data/stats'
 import { CONTACT } from '../config'
 import { photo } from '../data/photos'
 import '../styles/ServicePage.css'
@@ -232,18 +232,12 @@ export default function ServicePage() {
             financial institutions since 2010.
           </p>
           <dl className="service-stats__list">
-            <div>
-              <dt>Institutions served</dt>
-              <dd>{CLIENT_COUNT}+</dd>
-            </div>
-            <div>
-              <dt>Portfolios reviewed</dt>
-              <dd>$40M&ndash;$5B</dd>
-            </div>
-            <div>
-              <dt>Years in banking</dt>
-              <dd>25+</dd>
-            </div>
+            {STAT_ITEMS.map(({ label, value }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
           </dl>
         </div>
       </section>

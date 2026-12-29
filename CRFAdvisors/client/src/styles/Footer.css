@@ -31,6 +31,8 @@
 }
 
 .footer__nav a {
+  display: inline-block;
+  padding: 12px 0; /* taller touch target */
   color: rgba(255, 255, 255, 0.65);
   font-size: 13px;
   transition: color var(--ease);
@@ -97,6 +99,8 @@
 }
 
 .footer__legal a {
+  display: inline-block;
+  padding: 12px 0; /* taller touch target */
   color: rgba(255, 255, 255, 0.65);
   font-size: 12px;
   transition: color var(--ease);

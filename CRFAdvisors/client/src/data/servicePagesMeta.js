@@ -97,11 +97,11 @@ export const SERVICE_PAGE_META_LIST = [
     eyebrow: 'Training',
     breadcrumb: 'Credit Risk Training',
     h1: 'Credit Risk Management Training for Financial Institution Staff',
-    metaTitle: 'Credit Risk Training: CECL, ACL & TDR | CRF Advisors',
+    metaTitle: 'Credit Risk Training: CECL & ACL | CRF Advisors',
     metaDescription:
-      'Credit risk management training for bank and credit union staff covering CECL and ACL methodology, TDR identification, impaired loan valuation, and credit analysis.',
+      'Credit risk training for bank and credit union staff covering CECL and ACL methodology, loan modifications, individually evaluated loans, and credit analysis.',
     faqs: [
-      { q: 'What topics does CRF Advisors training cover?', a: 'Core modules cover CECL preparation and modeling, impaired loan valuation, identification and impairment valuation of Troubled Debt Restructured (TDR) loans, and credit analysis and monitoring including DSCR and LTV calculation.' },
+      { q: 'What topics does CRF Advisors training cover?', a: 'Core modules cover CECL preparation and modeling, valuation of individually evaluated loans, identification and disclosure of modifications to borrowers experiencing financial difficulty (which replaced TDR accounting under ASU 2022-02), and credit analysis and monitoring including DSCR and LTV calculation.' },
       { q: 'Who is this training designed for?', a: 'Credit department staff, loan officers, loan review personnel, finance and accounting teams, and audit committee or board members at banks, credit unions, and financial services companies. Content is calibrated to the audience — technical modeling for analysts, oversight frameworks for boards.' },
       { q: 'Does CRF Advisors help with CECL data requirements?', a: 'Yes. CECL training covers preparation, loan-level data requirements, and modeling, including what historical performance data your systems must capture and how it feeds vintage, PD x LGD, and discounted cash flow approaches.' },
       { q: 'What ASC standards are covered in training?', a: 'Training centers on ASC 326 (CECL) and the Allowance for Credit Losses, including ASU 2022-02 loan modification disclosures.' },

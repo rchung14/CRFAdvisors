@@ -7,6 +7,7 @@ import CTABanner from '../components/CTABanner'
 import RegulatoryUpdates from '../components/RegulatoryUpdates'
 import { SERVICES, PROCESS_STEPS } from '../data/services'
 import { CLIENT_GROUPS, CLIENT_COUNT } from '../data/clients'
+import { STAT_ITEMS } from '../data/stats'
 import { photo, HERO_SIZES } from '../data/photos'
 import '../styles/Home.css'
 
@@ -54,18 +55,12 @@ export default function Home() {
               </Button>
             </div>
             <dl className="hero__stats">
-              <div className="hero__stat">
-                <dt className="hero__stat-label">Institutions served</dt>
-                <dd className="hero__stat-value">{CLIENT_COUNT}+</dd>
-              </div>
-              <div className="hero__stat">
-                <dt className="hero__stat-label">Portfolios reviewed</dt>
-                <dd className="hero__stat-value">$10M&ndash;$15B</dd>
-              </div>
-              <div className="hero__stat">
-                <dt className="hero__stat-label">Years in banking</dt>
-                <dd className="hero__stat-value">50+</dd>
-              </div>
+              {STAT_ITEMS.map(({ label, value }) => (
+                <div key={label} className="hero__stat">
+                  <dt className="hero__stat-label">{label}</dt>
+                  <dd className="hero__stat-value">{value}</dd>
+                </div>
+              ))}
             </dl>
           </div>
         </div>
